@@ -7,6 +7,9 @@
 ## Support
 Информация о поддержке.
 
+## License
+MIT
+
 # Start
 ## Install
 Информация по установке.
