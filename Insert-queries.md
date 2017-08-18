@@ -1,0 +1,4 @@
+## Insert
+### Methods: 
+* insert
+* insertAll
