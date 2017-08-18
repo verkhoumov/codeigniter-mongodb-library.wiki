@@ -2,12 +2,12 @@
 Конфигурирование - 3 уровня
 Настройки: debug, return_as, auto_reset_query, driver_options (для Manager)
 
-Select
----
-Metohds: 
+# Queries
+## Select
+### Metohds: 
 * select
 
-Where operators:
+### Where operators:
 * where
 * gt
 * where_gt
@@ -40,13 +40,13 @@ Where operators:
 * nor
 * nor_where
 
-Element operators: 
+### Element operators: 
 * exists
 * where_exists
 * type
 * where_type
 
-Evaluation operators:
+### Evaluation operators:
 * mod
 * where_mod
 * regex
@@ -59,9 +59,9 @@ Evaluation operators:
 * js
 * where_js
 
-Geospatial operators: NONE
+### Geospatial operators: NONE
 
-Array operators:
+### Array operators:
 * all
 * where_all
 * elemMatch
@@ -69,7 +69,7 @@ Array operators:
 * size
 * where_size
 
-Bitwise operators:
+### Bitwise operators:
 * bitsAllSet
 * where_bitsAllSet
 * bitsAnySet
@@ -79,46 +79,44 @@ Bitwise operators:
 * bitsAnyClear
 * where_bitsAnyClear
 
-Projection operators: 
+### Projection operators: 
 * findOne
 * findOne_elemMatch
 * slice
 
-Sort: 
+### Sort: 
 * sort
 
-Limit & Offset: 
+### Limit & Offset: 
 * limit
 * offset
 
-Document type converter: 
+### Document type converter: 
 * document_to_array
 * document_to_object
 
-Document ID: 
+### Document ID: 
 * create_document_id
 * get_document_id
 
-Get data: 
+### Get data: 
 * get
 * getWhere
 * getOne
 * getOneWhere
 * count
 
-Insert
----
-Methods: 
+## Insert
+### Methods: 
 * insert
 * insertAll
 
-Update
----
-Methods:
+## Update
+### Methods:
 * update
 * updateAll
 
-Field operations:
+### Field operations:
 * inc
 * mul
 * rename
@@ -129,7 +127,7 @@ Field operations:
 * max
 * setCurrentDate
 
-Array operations: 
+### Array operations: 
 * $ (see `set`)
 * addToSetAll
 * addToSet
@@ -144,33 +142,29 @@ Array operations:
 * $sort (see `pushAll`)
 * $position (see `pushAll`)
 
-Bitwise operation:
+### Bitwise operation:
 * bit
 
-Isolation operation:
+### Isolation operation:
 * isolated
 
-Delete
----
-Methods:
+## Delete
+### Methods:
 * delete
 * deleteAll
 
-Commands & Aggregation
----
-Methods:
+## Commands & Aggregation
+### Methods:
 * command
 * aggregate
 
-Date
----
-Methods: 
+## Date
+### Methods: 
 * date
 * timestamp
 
-Other methods
----
-Methods:
+## Other methods
+### Methods:
 * switch_db
 * reset_query
 * row_array
