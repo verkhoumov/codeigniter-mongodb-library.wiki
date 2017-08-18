@@ -51,9 +51,7 @@
 * where_mod
 * regex
 * like
-* where_text ($language
-* $caseSensitive
-* $diacriticSensitive)
+* where_text ($language, $caseSensitive, $diacriticSensitive)
 * textScore
 * textScore_sort
 * js
