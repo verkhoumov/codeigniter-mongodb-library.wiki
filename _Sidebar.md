@@ -1,5 +1,5 @@
 * [Home](#)
-* [Start](#)
+* [Start](/Start)
 * [Queries](#)
   * [Select](#)
   * [Insert](#)
