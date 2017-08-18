@@ -1,7 +1,3 @@
-Language: 
-- [Русский](#)
-- [English](#)
-
 ## About
 
 ## Features
