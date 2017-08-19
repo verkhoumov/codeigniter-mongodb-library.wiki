@@ -61,8 +61,10 @@ $this->mongo_db->reconnect([
 ```
 
 ### `connection_string`
+Информацию об использовании connection string Вы можете найти в [официальной документации](https://docs.mongodb.com/manual/reference/connection-string/) MongoDB.
 ```php
-''
+// Example
+'mongodb://db1.example.net,db2.example.net:2500/?replicaSet=test&connectTimeoutMS=300000'
 ```
 
 ### `connection`
@@ -78,8 +80,15 @@ $this->mongo_db->reconnect([
 ```
 
 ### `driver`
+<http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-driveroptions>
 ```php
 [
-
+    'allow_invalid_hostname' => '',
+    'allow_invalid_hostname' => '',
+    'allow_invalid_hostname' => '',
+    'allow_invalid_hostname' => '',
+    'allow_invalid_hostname' => '',
+    'allow_invalid_hostname' => '',
+    'allow_invalid_hostname' => '',
 ]
 ```
