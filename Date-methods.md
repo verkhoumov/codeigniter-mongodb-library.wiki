@@ -1,4 +1,3 @@
-## Date
 ### Methods: 
 * date
 * timestamp
