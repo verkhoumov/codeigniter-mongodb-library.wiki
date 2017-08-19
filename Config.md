@@ -79,24 +79,30 @@ $this->mongo_db->reconnect([
 ]
 ```
 
-### `driver`
-Список возможных параметров:
-* `allow_invalid_hostname`
-* ``
-* ``
-* ``
-* ``
-* ``
-<http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-driveroptions>
+#### NOTE #1: `host` и `port` как массивы
+Если `host` является массивом, то `port` тоже должен быть массивом. Для каждого значения в `host` должно быть указано значение в `port` (при этом оно может быть пустым). В случае с сокетами указывается пустой порт. Пример:
 ```php
 [
-    '' => '',
-    'ca_dir' => '',
-    'ca_file' => '',
-    'crl_file' => '',
-    'pem_file' => '',
-    'pem_pwd' => '',
-    'context' => '',
-    'weak_cert_validation' => '',
+    'host' => ['db1.example.net', 'db2.example.net', '/tmp/mongodb-27017.sock'],
+    'port' => ['2500',            '8000',            '']
 ]
 ```
+
+#### NOTE #2: использование `user_name` и `user_password`
+Параметры `user_name` и `user_password` используются только в том случае, если включена авторизация (параметр `auth`).
+
+#### NOTE #3: использование `db_name`
+Параметр `db_name` является обязательным в случае, если включена авторизация (параметр `auth`).
+
+### `driver`
+Список возможных параметров:
+* `allow_invalid_hostname` — allowing invalid hostnames may expose the driver to a man-in-the-middle attack.
+* `ca_dir` — Path to a correctly hashed certificate directory. The system certificate store will be used by default.
+* `ca_file` — Path to a certificate authority file. The system certificate store will be used by default.
+* `crl_file` — Path to a certificate revocation list file.
+* `pem_file` — Path to a PEM encoded certificate to use for client authentication.
+* `pem_pwd` — Passphrase for the PEM encoded certificate (if applicable).
+* `context` — SSL context options to be used as fallbacks for other driver options (as specified). Note that the driver does not consult the default stream context.
+* `weak_cert_validation` — Falls back to the deprecated "allow_self_signed" SSL context option if not specified.
+
+Более подробную информацию по этим параметрам можно найти в [официальной документации](http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-driveroptions) на **PHP.NET**.
