@@ -1,4 +1,3 @@
-## Update
 ### Methods:
 * update
 * updateAll
