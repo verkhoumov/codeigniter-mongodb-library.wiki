@@ -1,5 +1,6 @@
 * [Home](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki)
 * [Start](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Start)
+* [Config](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Config)
 * [Queries](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Queries)
   * [Select](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries)
   * [Insert](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Insert-queries)
