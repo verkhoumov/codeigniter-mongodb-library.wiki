@@ -1,4 +1,3 @@
-## Select
 ### Metohds: 
 * select
 
