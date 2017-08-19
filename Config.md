@@ -80,15 +80,23 @@ $this->mongo_db->reconnect([
 ```
 
 ### `driver`
+Список возможных параметров:
+* `allow_invalid_hostname`
+* ``
+* ``
+* ``
+* ``
+* ``
 <http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-driveroptions>
 ```php
 [
-    'allow_invalid_hostname' => '',
-    'allow_invalid_hostname' => '',
-    'allow_invalid_hostname' => '',
-    'allow_invalid_hostname' => '',
-    'allow_invalid_hostname' => '',
-    'allow_invalid_hostname' => '',
-    'allow_invalid_hostname' => '',
+    '' => '',
+    'ca_dir' => '',
+    'ca_file' => '',
+    'crl_file' => '',
+    'pem_file' => '',
+    'pem_pwd' => '',
+    'context' => '',
+    'weak_cert_validation' => '',
 ]
 ```
