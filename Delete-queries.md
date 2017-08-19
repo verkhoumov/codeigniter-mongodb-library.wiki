@@ -1,4 +1,3 @@
-## Delete
 ### Methods:
 * delete
 * deleteAll
