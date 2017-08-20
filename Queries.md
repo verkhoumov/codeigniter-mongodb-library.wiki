@@ -2,8 +2,8 @@
 * 2 варианта использования where условий: lt и where_lt
 * использование dot notation в нейминге полей таблицы
 
-## Select
-`select`
+## Select ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries))
+Ключевой метод: `select`.
 
 Основные методы: 
 * [Where operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#where-operators): `where`, `gt`, `where_gt`, `gte`, `where_gte`, etc.
@@ -21,7 +21,20 @@
 * [Document type converter](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#document-type-converter): `document_to_array`, `document_to_object`.
 * [Document ID](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#document-id): `create_document_id`, `get_document_id`.
 
-## Insert
-## Update
-## Delete
-## Commands & Aggregation
+## Insert ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Insert-queries))
+Ключевые методы: `insert`, `insertAll`.
+
+## Update ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries))
+Ключевые методы: `update`, `updateAll`.
+
+Основные методы:
+* [Field operations](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#field-operations): `inc`, `mul`, `rename`, etc.
+* [Array operations](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#array-operations): `pop`, `shift`, `pull`, etc.
+* [Bitwise operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#bitwise-operation): `bit`.
+* [Isolation operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#isolation-operation): `isolated`.
+
+## Delete ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Delete-queries))
+Ключевые методы: `delete`, `deleteAll`.
+
+## Commands & Aggregation ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Commands-and-Aggregation-queries))
+Ключевые методы: `command`, `aggregate`.
