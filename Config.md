@@ -7,7 +7,7 @@
 * **High priority** — значения, переданные при инициализации библиотеки и вызове методов `connect` и `reconnect`.
 
 ### Low priority
-Список параметров, разрешённые типы данных, возможные значения и значения по-умолчанию расположены [ниже](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Config#parameters).
+Список параметров, разрешённые типы данных, возможные значения и значения по-умолчанию указаны [ниже](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Config#parameters).
 
 ### Middle priority
 Данный уровень приоритета подразумевает использование значений параметров из файла конфигурации. В файле конфигурации Вы можете создать несколько групп с разными значениями параметров под различные соединения, что позволяет сделать работу с базой данных более гибкой.
@@ -53,9 +53,28 @@ $this->mongo_db->reconnect([
 ### `settings`
 ```php
 [
+    // Will made the authorization?
+    // 
+    // Type: boolean
+    // Default: TRUE
     'auth' => TRUE,
+
+    // Show debug info when working with data base?
+    // 
+    // Type: boolean
+    // Default: TRUE
     'debug' => TRUE,
+
+    // Type of query result: array or object.
+    // 
+    // Type: string
+    // Default: array
     'return_as' => 'array',
+
+    // Automatic reset of constructed query after it's execution.
+    // 
+    // Type: boolean
+    // Default: TRUE
     'auto_reset_query' => TRUE
 ]
 ```
@@ -72,12 +91,43 @@ $this->mongo_db->reconnect([
 ### `connection`
 ```php
 [
-    'host'          => [],
-    'port'          => [],
-    'user_name'     => '',
+    // Connection address.
+    // 
+    // Type: string, array
+    // Default: []
+    // Example:
+    //     a) 'db1.example.net'
+    //     b) '/tmp/mongodb-27017.sock'
+    //     c) ['db1.example.net', 'db2.example.net', '/tmp/mongodb-27017.sock']
+    'host' => [],
+
+    // Connection port.
+    // 
+    // Type: string, array
+    // Default: []
+    // Example:
+    //     a) '2500'
+    //     b) ['2500', '8000', '']
+    'port' => [],
+
+    // DB user name and password.
+    // 
+    // Type: string
+    // Default: ''
+    'user_name' => '',
     'user_password' => '',
-    'db_name'       => '',
-    'db_options'    => []
+
+    // DB name.
+    // 
+    // Type: string
+    // Default: ''
+    'db_name' => '',
+
+    // Options to connect to the DB. Possible values are indicated in the NOTE #4.
+    // 
+    // Type: array
+    // Default: []
+    'db_options' => []
 ]
 ```
 
@@ -96,15 +146,12 @@ $this->mongo_db->reconnect([
 #### NOTE #3: использование `db_name`
 Параметр `db_name` является обязательным в случае, если включена авторизация (параметр `auth`).
 
-### `driver`
-Список возможных параметров:
-* `allow_invalid_hostname` — allowing invalid hostnames may expose the driver to a man-in-the-middle attack.
-* `ca_dir` — Path to a correctly hashed certificate directory. The system certificate store will be used by default.
-* `ca_file` — Path to a certificate authority file. The system certificate store will be used by default.
-* `crl_file` — Path to a certificate revocation list file.
-* `pem_file` — Path to a PEM encoded certificate to use for client authentication.
-* `pem_pwd` — Passphrase for the PEM encoded certificate (if applicable).
-* `context` — SSL context options to be used as fallbacks for other driver options (as specified). Note that the driver does not consult the default stream context.
-* `weak_cert_validation` — Falls back to the deprecated "allow_self_signed" SSL context option if not specified.
+#### NOTE #4: possible values of `db_options`
+Список всех доступных параметров: `appname`, `authMechanism`, `authMechanismProperties`, `authSource`, `canonicalizeHostname`, `connectTimeoutMS`, `gssapiServiceName`, `heartbeatFrequencyMS`, `journal`, `localThresholdMS`, `maxStalenessSeconds`, `password`, `readConcernLevel`, `readPreference`, `readPreferenceTags`, `replicaSet`, `safe`, `serverSelectionTimeoutMS`, `serverSelectionTryOnce`, `slaveOk`, `socketCheckIntervalMS`, `socketTimeoutMS`, `ssl`, `username`, `w`, `wTimeoutMS`.
 
-Более подробную информацию по этим параметрам можно найти в [официальной документации](http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-driveroptions) на **PHP.NET**.
+Более подробную информацию по параметрам `db_options` можно найти в официальной документации на **PHP.NET** ([#mongodb-driver-manager.construct-options](http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-options)).
+
+### `driver`
+Список всех доступных параметров: `allow_invalid_hostname`, `ca_dir`, `ca_file`, `crl_file`, `pem_file`, `pem_pwd`, `context`, `weak_cert_validation`.
+
+Более подробную информацию по параметрам `driver` можно найти в официальной документации на **PHP.NET** ([#mongodb-driver-manager.construct-driveroptions](http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-driveroptions)).
