@@ -51,7 +51,8 @@
 * js
 * where_js
 
-### Geospatial operators: NONE
+### Geospatial operators:
+Not implemented. Sorry.
 
 ### Array operators:
 * all
