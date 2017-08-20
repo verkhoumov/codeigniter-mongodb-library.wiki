@@ -1,8 +1,71 @@
-* возможность построения запросов со множеством условий
-* 2 варианта использования where условий: lt и where_lt
-* использование dot notation в нейминге полей таблицы
+## Features
+### Queries by several conditions
+При реализации запроса Вы можете использовать любое количество условий, в том числе дублируя методы.
+```php
+$this->mongo_db
+    ->where([
+        'method' => 'PayPal',
+        'status' => $this->mongo_db->in([1, 2, 3])
+    ])
+    ->where_gt('price', 100.00)
+    ->where_exists('user.name', TRUE)
+    ->where_exists('user.city', TRUE)
+    ->get('payments');
+```
 
-## Select ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries))
+Многие методы можно использовать как для одного, так и для нескольких однотипных условий:
+```php
+// Once condition:
+$this->mongo_db->where_gt('price', 100.00);
+```
+```php
+// Multiple condition:
+$this->mongo_db->where_gt([
+    'price' => 100.00,
+    'year'  => 2015
+]);
+```
+
+### Condition constructor
+Практически каждый where-метод использует метод-конструктор и Вы тоже можете их использовать. Это такие методы, которые формируют непосредственно само условие согласно орфографии MongoDB.
+```php
+// Example #1: поиск платежа, where price greater than 125.75.
+$valueGreaterThan = $this->mongo_db->gt(125.75); // = ['$gt' => 125.75]
+$this->mongo_db
+    ->where('price', $valueGreaterThan)
+    ->getOne('payments');
+```
+```php
+// Example #2: поиск всех платежей, выполненных перечисленными методами.
+$this->mongo_db
+    ->where([
+        'payment.method' => $this->mongo_db->in(['PayPal', 'WebMoney', 'VISA'])
+    ])
+    ->get('payments');
+```
+
+### DB field names by dot notation
+Как Вы могли заметить из примеров выше, некоторые поля указаны с помощью dot notation. Эта возможность встроена непосредственно в MongoDB driver для PHP. Это работает точно так же, как и в MongoDB из коробки.
+```php
+// Будет получен список всех пользователей в возрасте 18 лет.
+$this->mongo_db
+    ->where('generalInfo.yearsOld', 18)
+    ->get('users');
+```
+
+```js
+// Искомый документ имеет следующую структуру:
+[
+    generalInfo: {
+        yearsOld: 18,
+        ...
+    },
+    ...
+]
+```
+
+## Query groups
+### [Select](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries)
 Ключевой метод: `select`.
 
 Основные методы: 
@@ -21,10 +84,14 @@
 * [Document type converter](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#document-type-converter): `document_to_array`, `document_to_object`.
 * [Document ID](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#document-id): `create_document_id`, `get_document_id`.
 
-## Insert ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Insert-queries))
+***
+
+### [Insert](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Insert-queries)
 Ключевые методы: `insert`, `insertAll`.
 
-## Update ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries))
+***
+
+### [Update](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries)
 Ключевые методы: `update`, `updateAll`.
 
 Основные методы:
@@ -33,8 +100,12 @@
 * [Bitwise operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#bitwise-operation): `bit`.
 * [Isolation operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#isolation-operation): `isolated`.
 
-## Delete ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Delete-queries))
+***
+
+### [Delete](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Delete-queries)
 Ключевые методы: `delete`, `deleteAll`.
 
-## Commands & Aggregation ([page](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Commands-and-Aggregation-queries))
+***
+
+### [Commands & Aggregation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Commands-and-Aggregation-queries)
 Ключевые методы: `command`, `aggregate`.
