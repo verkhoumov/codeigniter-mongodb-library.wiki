@@ -91,7 +91,7 @@
 * create_document_id
 * get_document_id
 
-### Get data: 
+### Execute select query: 
 * get
 * getWhere
 * getOne
