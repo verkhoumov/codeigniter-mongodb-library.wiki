@@ -1,4 +1,4 @@
-## Requirements:
+## Requirements
 * PHP 7.1+
 * CodeIgniter 3+
 * MongoDB 3.2+
