@@ -59,7 +59,7 @@ $this->mongo_db->reconnect([
     // Default: TRUE
     'auth' => TRUE,
 
-    // Show debug info when working with data base?
+    // Show debug info when working with DB?
     // 
     // Type: boolean
     // Default: TRUE
