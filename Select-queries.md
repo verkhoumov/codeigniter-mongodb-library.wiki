@@ -84,6 +84,13 @@ Not implemented. Sorry.
 * limit
 * offset
 
+### Execute select queries: 
+* get
+* getWhere
+* getOne
+* getOneWhere
+* count
+
 ### Document type converter: 
 * document_to_array
 * document_to_object
@@ -91,10 +98,3 @@ Not implemented. Sorry.
 ### Document ID: 
 * create_document_id
 * get_document_id
-
-### Execute select queries: 
-* get
-* getWhere
-* getOne
-* getOneWhere
-* count
