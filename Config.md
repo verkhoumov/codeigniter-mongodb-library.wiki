@@ -50,6 +50,16 @@ $this->mongo_db->reconnect([
 ```
 
 ## Parameters
+### Structure:
+```php
+[
+    'settings'          => [...],
+    'connection_string' => '',
+    'connection'        => [...],
+    'driver'            => [...]
+]
+```
+
 ### `settings`
 ```php
 [
@@ -82,10 +92,7 @@ $this->mongo_db->reconnect([
 ### `connection_string`
 Информацию об использовании connection string Вы можете найти в [официальной документации](https://docs.mongodb.com/manual/reference/connection-string/) MongoDB.
 ```php
-[
-    // Example
-    'connection_string' => 'mongodb://db1.example.net,db2.example.net:2500/?replicaSet=test&connectTimeoutMS=300000'
-]
+'mongodb://db1.example.net,db2.example.net:2500/?replicaSet=test&connectTimeoutMS=300000'
 ```
 
 ### `connection`
