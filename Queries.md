@@ -98,8 +98,6 @@ $this->mongo_db
 $cars = $this->mongo_db->get('cars');
 ```
 
-***
-
 ### [Insert](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Insert-queries)
 Basic methods: `insert`, `insertAll`.
 
@@ -120,8 +118,6 @@ $document = [
 $insertId = $this->mongo_db->insert('players', $document);
 ```
 
-***
-
 ### [Update](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries)
 Basic methods: `update`, `updateAll`.
 
@@ -141,8 +137,6 @@ $this->mongo_db
 $updateStatus = $this->mongo_db->updateAll('juices');
 ```
 
-***
-
 ### [Delete](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Delete-queries)
 Basic methods: `delete`, `deleteAll`.
 
@@ -150,8 +144,6 @@ Example of use:
 ```php
 $deleteStatus = $this->mongo_db->where('_id', 2953)->delete('news');
 ```
-
-***
 
 ### [Commands & Aggregation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Commands-and-Aggregation-queries)
 Basic methods: `command`, `aggregate`.
