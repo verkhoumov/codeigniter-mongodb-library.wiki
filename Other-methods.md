@@ -65,7 +65,7 @@ function row_array(array $array = [], integer $n = 0): array
 * `array` — результат запроса к базе данных, **required**.
 * `n` — номер выводимого документа (начиная с 0). **Добавлен начиная с версии 1.0.3**.
 
-**Return**: `document`.
+**Return**: `document` array.
 
 **Example of use**:
 ```php
