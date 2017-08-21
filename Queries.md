@@ -147,7 +147,7 @@ $updateStatus = $this->mongo_db->updateAll('juices');
 
 Пример использования:
 ```php
-
+$deleteStatus = $this->mongo_db->where('_id', 2953)->delete('news');
 ```
 
 ***
@@ -157,5 +157,10 @@ $updateStatus = $this->mongo_db->updateAll('juices');
 
 Пример использования:
 ```php
-
+// The following example renames a collection named `orders` in the 
+// `payments` database to `orders2016` in the `payments` database.
+$result = $this->mongo_db->command([
+    'renameCollection' => 'payments.orders',
+    'to' => 'payments.orders2016'
+]);
 ```
