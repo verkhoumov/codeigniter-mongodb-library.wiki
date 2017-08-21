@@ -9,7 +9,7 @@ function date(int $time = 0): UTCDatetime
 Arguments:
 * `time` — timestamp in milliseconds.
 
-Examlpe:
+Example of use:
 ```php
 // Будет сформирована текущая дата.
 $now = $this->mongo_db->date();
@@ -30,7 +30,7 @@ Arguments:
 * `time` — timestamp in seconds.
 * `inc` — integer denoting the incrementing ordinal for operations within a given second.
 
-Examlpe:
+Example of use:
 ```php
 // Текущая временная метка.
 $time = $this->mongo_db->timestamp();
