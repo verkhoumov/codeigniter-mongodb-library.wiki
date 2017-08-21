@@ -104,7 +104,7 @@ $cars = $this->mongo_db->get('cars');
 
 Пример использования:
 ```php
-$this->mongo_db->insert('players', [
+$document = [
     'generalInfo' => [
         'nickname' => 'AlexZeus',
         'yearsOld' => 18,
@@ -114,7 +114,9 @@ $this->mongo_db->insert('players', [
         'installed': ['CS:GO', 'TF2', 'Dota2', 'Overwatch'],
         'mostPlayed': 'TF2'
     ]
-]);
+];
+
+$insertId = $this->mongo_db->insert('players', $document);
 ```
 
 ***
@@ -130,7 +132,12 @@ $this->mongo_db->insert('players', [
 
 Пример использования:
 ```php
+// Увеличение рейтинга всех яблочных напитков до 9.42, если их рейтинг ниже.
+$this->mongo_db
+    ->max('rating', 9.42)
+    ->where('fruit', 'apple');
 
+$updateStatus = $this->mongo_db->updateAll('juices');
 ```
 
 ***
