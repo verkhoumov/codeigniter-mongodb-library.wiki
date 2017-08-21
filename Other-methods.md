@@ -54,7 +54,7 @@ $myCar = $this->mongo_db->row_array($result);
 ```
 
 ### row_array(array[, n])
-By default it pull the first element of the array. Вы можете изменить номер выводимого документа с помощью параметра `n`.
+By default it pull the first element of the array. Вы можете изменить номер выводимого документа с помощью параметра `n`. Если переданный массив пуст или в нём отсутствует указанный индекс, будет возвращён пустой массив.
 
 Syntax:
 ```php
