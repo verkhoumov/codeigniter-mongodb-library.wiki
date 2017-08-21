@@ -97,6 +97,7 @@ $this->mongo_db
 // Получаем итоговый список автомобилей.
 $cars = $this->mongo_db->get('cars');
 ```
+
 ***
 
 ### [Insert](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Insert-queries)
