@@ -1,4 +1,4 @@
-### date([time])
+### `date([time])`
 Create date by MongoDB\BSON\UTCDatetime.
 
 Syntax:
@@ -18,7 +18,7 @@ $now = $this->mongo_db->date();
 $byDate = $this->mongo_db->date(strtotime('2017-08-21 18:40:21') * 1000);
 ```
 
-### timestamp([time][, inc])
+### `timestamp([time][, inc])`
 Create date by MongoDB\BSON\Timestamp.
 
 Syntax:
