@@ -104,7 +104,17 @@ $cars = $this->mongo_db->get('cars');
 
 Пример использования:
 ```php
-
+$this->mongo_db->insert('players', [
+    'generalInfo' => [
+        'nickname' => 'AlexZeus',
+        'yearsOld' => 18,
+        'city' => 'Moscow'
+    ],
+    'games' => [
+        'installed': ['CS:GO', 'TF2', 'Dota2', 'Overwatch'],
+        'mostPlayed': 'TF2'
+    ]
+]);
 ```
 
 ***
