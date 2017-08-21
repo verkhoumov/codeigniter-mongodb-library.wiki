@@ -64,9 +64,9 @@ $result = $this->mongo_db->getWhere('users', ['generalInfo.yearsOld' => 18]);
 
 ## Query groups
 ### [Select](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries)
-Ключевой метод: `select`.
+Basic method: `select`.
 
-Основные методы: 
+Methods: 
 * [Where operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#where-operators): `where`, `gt`, `where_gt`, `gte`, `where_gte`, etc.
 * [Element operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#element-operators): `exists`, `where_exists`, `type`, `where_type`.
 * [Evaluation operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#evaluation-operators): `mod`, `where_mod`, `regex`, etc.
@@ -78,7 +78,7 @@ $result = $this->mongo_db->getWhere('users', ['generalInfo.yearsOld' => 18]);
 * [Limit & Offset](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#limit--offset): `limit`, `offset`.
 * [Execute select queries](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#execute-select-queries): `get`, `getWhere`, `getOne`, etc.
 
-Пример использования:
+Example of use:
 ```php
 $this->mongo_db
     // Список полей, которые мы хотим получить.
@@ -101,9 +101,9 @@ $cars = $this->mongo_db->get('cars');
 ***
 
 ### [Insert](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Insert-queries)
-Ключевые методы: `insert`, `insertAll`.
+Basic methods: `insert`, `insertAll`.
 
-Пример использования:
+Example of use:
 ```php
 $document = [
     'generalInfo' => [
@@ -123,15 +123,15 @@ $insertId = $this->mongo_db->insert('players', $document);
 ***
 
 ### [Update](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries)
-Ключевые методы: `update`, `updateAll`.
+Basic methods: `update`, `updateAll`.
 
-Основные методы:
+Methods:
 * [Field operations](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#field-operations): `inc`, `mul`, `rename`, etc.
 * [Array operations](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#array-operations): `pop`, `shift`, `pull`, etc.
 * [Bitwise operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#bitwise-operation): `bit`.
 * [Isolation operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#isolation-operation): `isolated`.
 
-Пример использования:
+Example of use:
 ```php
 // Увеличение рейтинга всех яблочных напитков до 9.42, если их рейтинг ниже.
 $this->mongo_db
@@ -144,9 +144,9 @@ $updateStatus = $this->mongo_db->updateAll('juices');
 ***
 
 ### [Delete](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Delete-queries)
-Ключевые методы: `delete`, `deleteAll`.
+Basic methods: `delete`, `deleteAll`.
 
-Пример использования:
+Example of use:
 ```php
 $deleteStatus = $this->mongo_db->where('_id', 2953)->delete('news');
 ```
@@ -154,9 +154,9 @@ $deleteStatus = $this->mongo_db->where('_id', 2953)->delete('news');
 ***
 
 ### [Commands & Aggregation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Commands-and-Aggregation-queries)
-Ключевые методы: `command`, `aggregate`.
+Basic methods: `command`, `aggregate`.
 
-Пример использования:
+Example of use:
 ```php
 // The following example renames a collection named `orders` in the 
 // `payments` database to `orders2016` in the `payments` database.
