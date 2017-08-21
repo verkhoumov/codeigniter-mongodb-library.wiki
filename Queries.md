@@ -9,8 +9,9 @@ $this->mongo_db
     ])
     ->where_gt('price', 100.00)
     ->where_exists('user.name', TRUE)
-    ->where_exists('user.city', TRUE)
-    ->get('payments');
+    ->where_exists('user.city', TRUE);
+
+$result = $this->mongo_db->get('payments');
 ```
 
 Многие методы можно использовать как для одного, так и для нескольких однотипных условий:
@@ -31,26 +32,23 @@ $this->mongo_db->where_gt([
 ```php
 // Example #1: search one payment where price greater than 125.75.
 $valueGreaterThan = $this->mongo_db->gt(125.75); // = ['$gt' => 125.75]
-$this->mongo_db
-    ->where('price', $valueGreaterThan)
-    ->getOne('payments');
+$this->mongo_db->where('price', $valueGreaterThan);
+$result = $this->mongo_db->getOne('payments');
 ```
 ```php
 // Example #2: поиск всех платежей, выполненных перечисленными методами.
-$this->mongo_db
-    ->where([
-        'payment.method' => $this->mongo_db->in(['PayPal', 'WebMoney', 'VISA'])
-    ])
-    ->get('payments');
+$this->mongo_db->where([
+    'payment.method' => $this->mongo_db->in(['PayPal', 'WebMoney', 'VISA'])
+]);
+
+$result = $this->mongo_db->get('payments');
 ```
 
 ### DB field names by dot notation
 Как Вы могли заметить из примеров выше, некоторые поля указаны с помощью dot notation. Эта возможность встроена непосредственно в MongoDB driver для PHP. Это работает точно так же, как и в MongoDB из коробки.
 ```php
 // Будет получен список всех пользователей в возрасте 18 лет.
-$this->mongo_db
-    ->where('generalInfo.yearsOld', 18)
-    ->get('users');
+$result = $this->mongo_db->getWhere('users', ['generalInfo.yearsOld' => 18]);
 ```
 
 ```js
