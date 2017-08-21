@@ -29,7 +29,7 @@ $this->mongo_db->where_gt([
 ### Condition constructor
 Практически каждый where-метод использует метод-конструктор и Вы тоже можете их использовать. Это такие методы, которые формируют непосредственно само условие согласно орфографии MongoDB.
 ```php
-// Example #1: поиск платежа, where price greater than 125.75.
+// Example #1: search one payment where price greater than 125.75.
 $valueGreaterThan = $this->mongo_db->gt(125.75); // = ['$gt' => 125.75]
 $this->mongo_db
     ->where('price', $valueGreaterThan)
@@ -84,10 +84,29 @@ $this->mongo_db
 * [Document type converter](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#document-type-converter): `document_to_array`, `document_to_object`.
 * [Document ID](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#document-id): `create_document_id`, `get_document_id`.
 
+Пример использования:
+```php
+// Будет получен список автомобилей (максимум 5) с датой выпуска 
+// между 2011 и 2014 годом, отсортированных по дате выпуска. При 
+// этом в информации об автомобиле будет только 4 поля: ID, название, 
+// стоимость и модель.
+$cars = $this->mongo_db
+    ->select(['_id', 'name', 'price', 'model'])
+    ->where_gt('since', 2011)
+    ->where_lt('since', 2014)
+    ->limit(5)
+    ->sort('since', 'DESC')
+    ->get('cars');
+```
 ***
 
 ### [Insert](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Insert-queries)
 Ключевые методы: `insert`, `insertAll`.
+
+Пример использования:
+```php
+
+```
 
 ***
 
@@ -100,12 +119,27 @@ $this->mongo_db
 * [Bitwise operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#bitwise-operation): `bit`.
 * [Isolation operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#isolation-operation): `isolated`.
 
+Пример использования:
+```php
+
+```
+
 ***
 
 ### [Delete](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Delete-queries)
 Ключевые методы: `delete`, `deleteAll`.
 
+Пример использования:
+```php
+
+```
+
 ***
 
 ### [Commands & Aggregation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Commands-and-Aggregation-queries)
 Ключевые методы: `command`, `aggregate`.
+
+Пример использования:
+```php
+
+```
