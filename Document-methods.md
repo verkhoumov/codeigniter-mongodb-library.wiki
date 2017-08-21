@@ -8,7 +8,7 @@ function document_to_array(stdClass $document): array
 ```
 
 Arguments:
-* `document` — исходный документ, полученный из MongoDB.
+* `document` — исходный документ, полученный из MongoDB, **required**.
 
 ### document_to_object(document)
 Converts document from format gotten from database to classical object.
@@ -19,7 +19,7 @@ function document_to_object(stdClass $document): stdClass
 ```
 
 Arguments:
-* `document` — исходный документ, полученный из MongoDB.
+* `document` — исходный документ, полученный из MongoDB, **required**.
 
 **NOTE**: Методы `document_to_array` и `document_to_object` используются только в тех случаях, когда Вы выполняете запросы к MongoDB без использования текущей библиотеки и хотите выполнить валидную конвертацию полученного документа в стандартный массив или объект.
 
@@ -35,7 +35,7 @@ function create_document_id(mixed $id): ObjectID
 Arguments:
 * `id` — если не указать данный параметр, ID документа будет сгенерирован автоматически.
 
-Examlpes:
+Example of use:
 ```php
 // Without $id parameter.
 $documentId = $this->mongo_db->create_document_id();
@@ -53,9 +53,9 @@ function get_document_id(array $document): string
 ```
 
 Arguments:
-* `document` — документ, полученный средствами библиотеки.
+* `document` — документ, полученный средствами библиотеки, **required**.
 
-Examlpe:
+Example of use:
 ```php
 // Загружаем данные.
 $result = $this->mongo_db->where_gt('price', 100.00)->get('payments');
