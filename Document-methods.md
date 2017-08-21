@@ -1,5 +1,5 @@
 ## Document type converter: 
-### document_to_array(document)
+### `document_to_array(document)`
 Converts document from format gotten from database to classical array.
 
 Syntax:
@@ -10,7 +10,7 @@ function document_to_array(stdClass $document): array
 Arguments:
 * `document` — исходный документ, полученный из MongoDB, **required**.
 
-### document_to_object(document)
+### `document_to_object(document)`
 Converts document from format gotten from database to classical object.
 
 Syntax:
@@ -24,7 +24,7 @@ Arguments:
 **NOTE**: Методы `document_to_array` и `document_to_object` используются только в тех случаях, когда Вы выполняете запросы к MongoDB без использования текущей библиотеки и хотите выполнить валидную конвертацию полученного документа в стандартный массив или объект.
 
 ## Document ID: 
-### create_document_id([id])
+### `create_document_id([id])`
 Generates new ID for document in format `MongoDB\BSON\ObjectID`.
 
 Syntax:
@@ -44,7 +44,7 @@ $documentId = $this->mongo_db->create_document_id();
 $anotherDocumentId = $this->mongo_db->create_document_id(12345);
 ```
 
-### get_document_id(document)
+### `get_document_id(document)`
 Returns document ID of `$document`.
 
 Syntax:
