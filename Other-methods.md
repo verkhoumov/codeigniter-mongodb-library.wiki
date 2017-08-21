@@ -1,4 +1,4 @@
-### switch_db(database)
+### `switch_db(database)`
 Changes database. Works if parameter `connection_string` in **config file** is not presented.
 
 Syntax:
@@ -15,7 +15,7 @@ Example of use:
 $this->mongo_db->switch_db('anotherDataBase');
 ```
 
-### reset_query()
+### `reset_query()`
 Resets last completed query. Данный метод выполняется автоматически после каждого запроса, если для параметра `auto_reset_query` указано значение `TRUE` в **файле конфигурации**. Отключите его, чтобы вручную регулировать очистку запросов.
 
 Syntax:
@@ -53,7 +53,7 @@ $result = $this->mongo_db->getOne('cars');
 $myCar = $this->mongo_db->row_array($result);
 ```
 
-### row_array(array[, n])
+### `row_array(array[, n])`
 By default it pull the first element of the array. Вы можете изменить номер выводимого документа с помощью параметра `n`. Если переданный массив пуст или в нём отсутствует указанный индекс, будет возвращён пустой массив.
 
 Syntax:
