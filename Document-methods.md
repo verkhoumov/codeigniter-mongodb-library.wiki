@@ -55,7 +55,7 @@ function get_document_id(array $document): string
 Arguments:
 * `document` — документ, полученный средствами библиотеки.
 
-Examlpes:
+Examlpe:
 ```php
 // Загружаем данные.
 $result = $this->mongo_db->where_gt('price', 100.00)->get('payments');
