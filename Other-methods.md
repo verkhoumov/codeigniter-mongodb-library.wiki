@@ -1,15 +1,15 @@
 ### `switch_db(database)`
 Changes database. Works if parameter `connection_string` in **config file** is not presented.
 
-Syntax:
+**Syntax**:
 ```php
 function switch_db(string $database = ''): Manager
 ```
 
-Arguments:
+**Arguments**:
 * `database` — name of DB for new connection, **required**.
 
-Example of use:
+**Example of use**:
 ```php
 // При смене базы данных будет создано новое соединение.
 $this->mongo_db->switch_db('anotherDataBase');
@@ -18,12 +18,12 @@ $this->mongo_db->switch_db('anotherDataBase');
 ### `reset_query()`
 Resets last completed query. Данный метод выполняется автоматически после каждого запроса, если для параметра `auto_reset_query` указано значение `TRUE` в **файле конфигурации**. Отключите его, чтобы вручную регулировать очистку запросов.
 
-Syntax:
+**Syntax**:
 ```php
 function reset_query(): self
 ```
 
-Example of use:
+**Example of use**:
 ```php
 // Получаем список пользователей с заданными мужскими именами.
 $this->mongo_db
@@ -56,16 +56,18 @@ $myCar = $this->mongo_db->row_array($result);
 ### `row_array(array[, n])`
 By default it pull the first element of the array. Вы можете изменить номер выводимого документа с помощью параметра `n`. Если переданный массив пуст или в нём отсутствует указанный индекс, будет возвращён пустой массив.
 
-Syntax:
+**Syntax**:
 ```php
 function row_array(array $array = [], integer $n = 0): array
 ```
 
-Arguments:
+**Arguments**:
 * `array` — результат запроса к базе данных, **required**.
 * `n` — номер выводимого документа (начиная с 0). **Добавлен начиная с версии 1.0.3**.
 
-Example of use:
+**Return**: `document`.
+
+**Example of use**:
 ```php
 // Запрос из предыдущего примера.
 $this->mongo_db->where([
