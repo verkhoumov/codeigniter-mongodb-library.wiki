@@ -8,5 +8,6 @@
   * [Delete](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Delete-queries)
   * [Commands & Aggregation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Commands-and-Aggregation-queries)
 * [Methods](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Methods)
+  * [Document](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Document-methods)
   * [Date](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Date-methods)
   * [Other](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Other-methods)
