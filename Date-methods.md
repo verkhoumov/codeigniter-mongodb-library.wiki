@@ -1,15 +1,15 @@
 ### `date([time])`
 Create date by MongoDB\BSON\UTCDatetime.
 
-Syntax:
+**Syntax**:
 ```php
 function date(int $time = 0): UTCDatetime
 ```
 
-Arguments:
+**Arguments**:
 * `time` — timestamp in milliseconds.
 
-Example of use:
+**Example of use**:
 ```php
 // Будет сформирована текущая дата.
 $now = $this->mongo_db->date();
@@ -21,16 +21,16 @@ $byDate = $this->mongo_db->date(strtotime('2017-08-21 18:40:21') * 1000);
 ### `timestamp([time][, inc])`
 Create date by MongoDB\BSON\Timestamp.
 
-Syntax:
+**Syntax**:
 ```php
 function timestamp(int $time = 0, int $inc = 0): Timestamp
 ```
 
-Arguments:
+**Arguments**:
 * `time` — timestamp in seconds.
 * `inc` — integer denoting the incrementing ordinal for operations within a given second.
 
-Example of use:
+**Example of use**:
 ```php
 // Текущая временная метка.
 $time = $this->mongo_db->timestamp();
