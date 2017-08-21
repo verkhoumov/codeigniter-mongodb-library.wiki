@@ -21,6 +21,7 @@ Basic methods: `date`, `timestamp`.
 
 Example of use:
 ```php
+$updateStatus = $this->mongo_db->where('_id', 777)->set('date', $this->mongo_db->date())->update('news');
 ```
 
 ### [Other](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Other-methods)
@@ -28,4 +29,6 @@ Basic methods: `switch_db`, `reset_query`, `row_array`.
 
 Example of use:
 ```php
+// При смене базы данных будет создано новое соединение.
+$this->mongo_db->switch_db('anotherDataBase');
 ```
