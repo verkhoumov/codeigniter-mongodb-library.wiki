@@ -354,7 +354,33 @@ $this->mongo_db->pull('vegetables', 'carrots')->update('fruitsCollection');
 $this->mongo_db->pull(['fruits' => ['$in' => ['apples', 'oranges']], vegetables => 'carrots'])->update('fruitsCollection');
 ```
 
-* pushAll
+### `pushAll(field, data[, options])`
+Adds all listed data into document.
+
+**Syntax**:
+```php
+function pushAll(string $field = '', array $data = [], array $options = []): self
+```
+
+**Arguments**:
+* `field` — название поля, в массив которого будут добавлены новые элементы, **required**.
+* `data` — список элементов, которые следует добавить в указанный массив, **required**.
+* `options` — параметры добавления элементов в массив.
+  * `slice` — limits array with given values, positive (from start), negative (from end).
+  * `sort` — sorts array by chosen field. Look [available values](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#sort) in `sort` method description.
+  * `position` — specifies place for data insertion in source array.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->pushAll(
+	'players', 
+	['Dmitriy', 'Alex', 'John'], 
+	['sort' => 'DESC']
+)->where('_id', 962134)->update('games');
+```
+
 * push
 * $each (see `addToSetAll` & `pushAll`)
 * $slice (see `pushAll`)
