@@ -1,5 +1,5 @@
 ### `command(command)`
-Execute command in MongoDB. Полный [список команд](https://docs.mongodb.com/manual/reference/command/) можно найти в официальной документации MongoDB.
+Execute command in MongoDB. Полный список команд можно найти в [официальной документации](https://docs.mongodb.com/manual/reference/command/) MongoDB.
 
 **Syntax**:
 ```php
@@ -17,7 +17,7 @@ $this->mongo_db->command(['serverStatus' => TRUE, 'rangeDeleter' => TRUE]);
 ```
 
 ### `aggregate(collection, pipeline[, options])`
-Execute aggregation in MongoDB. Полный [список операторов] агрегации (https://docs.mongodb.com/manual/reference/operator/aggregation/) можно найти в официальной документации MongoDB.
+Execute aggregation in MongoDB. Полный список операторов агрегации можно найти в [официальной документации](https://docs.mongodb.com/manual/reference/operator/aggregation/) MongoDB.
 
 **Syntax**:
 ```php
