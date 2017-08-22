@@ -78,7 +78,7 @@ Not implemented. Sorry.
 * slice
 
 ## Sort: 
-### `sort(field, sort)`
+### `sort(field[, sort])`
 Sorts list of documents by field.
 
 **Syntax**:
