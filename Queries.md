@@ -68,6 +68,7 @@ Basic method: `select`.
 
 Methods: 
 * [Where operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#where-operators): `where`, `gt`, `where_gt`, `gte`, `where_gte`, etc.
+* [Logical operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#logical-operators): `or`, `or_where`, `and`, `not`, etc.
 * [Element operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#element-operators): `exists`, `where_exists`, `type`, `where_type`.
 * [Evaluation operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#evaluation-operators): `mod`, `where_mod`, `regex`, etc.
 * [Geospatial operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#geospatial-operators): _not implemented_.
