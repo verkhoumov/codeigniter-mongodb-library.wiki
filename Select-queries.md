@@ -1,7 +1,7 @@
-### Metohds: 
+## Basic methods: 
 * select
 
-### Where operators:
+## Where operators:
 * where
 * gt
 * where_gt
@@ -34,13 +34,13 @@
 * nor
 * nor_where
 
-### Element operators: 
+## Element operators: 
 * exists
 * where_exists
 * type
 * where_type
 
-### Evaluation operators:
+## Evaluation operators:
 * mod
 * where_mod
 * regex
@@ -51,10 +51,10 @@
 * js
 * where_js
 
-### Geospatial operators:
+## Geospatial operators:
 Not implemented. Sorry.
 
-### Array operators:
+## Array operators:
 * all
 * where_all
 * elemMatch
@@ -62,7 +62,7 @@ Not implemented. Sorry.
 * size
 * where_size
 
-### Bitwise operators:
+## Bitwise operators:
 * bitsAllSet
 * where_bitsAllSet
 * bitsAnySet
@@ -72,7 +72,7 @@ Not implemented. Sorry.
 * bitsAnyClear
 * where_bitsAnyClear
 
-### Projection operators: 
+## Projection operators: 
 * findOne
 * findOne_elemMatch
 * slice
@@ -101,21 +101,13 @@ $this->mongo_db->sort('_id', 'desc')->get('users');
 $this->mongo_db->sort(['likes' => 'desc', '_id' => FALSE])->get('users');
 ```
 
-### Limit & Offset: 
+## Limit & Offset: 
 * limit
 * offset
 
-### Execute select queries: 
+## Execute select queries: 
 * get
 * getWhere
 * getOne
 * getOneWhere
 * count
-
-### Document type converter: 
-* document_to_array
-* document_to_object
-
-### Document ID: 
-* create_document_id
-* get_document_id
