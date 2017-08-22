@@ -77,8 +77,29 @@ Not implemented. Sorry.
 * findOne_elemMatch
 * slice
 
-### Sort: 
-* sort
+## Sort: 
+### `sort(field, sort)`
+Sorts list of documents by field.
+
+**Syntax**:
+```php
+function sort($fields, mixed $sort = 1): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <sort>, <field2> => <sort>, ...]`, **required**.
+* `sort` — тип сортировки. Если параметр `field` не является массивом, то **required**.
+  1) `DESC`, `-1` or `FALSE` — for descending sorting.
+  2) `ASC`, `1` or `TRUE` — for ascending sort.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->sort('_id', 'desc')->get('users');
+
+$this->mongo_db->sort(['likes' => 'desc', '_id' => FALSE])->get('users');
+```
 
 ### Limit & Offset: 
 * limit
