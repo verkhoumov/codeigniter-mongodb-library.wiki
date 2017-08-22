@@ -358,12 +358,123 @@ function where_nbeth_equal(string $field = '', float $number_start, float $numbe
 $this->mongo_db->where_nbeth_equal('years', 18, 35)->get('users');
 ```
 
-* ne
-* where_ne
-* in
-* where_in
-* nin
-* where_nin
+### `ne(value)`
+Returns construction based on usage MongoDB `$ne` operators (not equal).
+
+**Syntax**:
+```php
+function ne($value): array
+```
+
+**Arguments**:
+* `value` — значение для сравнения, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['phone.OS' => $this->mongo_db->ne('ios')]);
+```
+
+### `where_ne(field[, value])`
+`field` value NOT equal `value` (`field` != `value`).
+
+**Syntax**:
+```php
+function where_ne($fields, mixed $value = ''): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <value>, <field2> => <value>, ...]`, **required**.
+* `value` — значение, с которым будет произведено сравнение. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_ne('phone.os', 'ios')->get('phones');
+
+$this->mongo_db->where_ne(['phone.os' => 'ios', 'phone.type' => 'touch'])->get('phones');
+```
+
+### `in(list)`
+Returns construction based on usage MongoDB `$in` operators (exists in array).
+
+**Syntax**:
+```php
+function in(array $list): array
+```
+
+**Arguments**:
+* `list` — массив с возможными значениями поля, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['number' => $this->mongo_db->in(['one', 'two', 'three', 'four'])]);
+```
+
+### `where_in(field[, list])`
+`field` value exists in `list` (as PHP function `in_array()`).
+
+**Syntax**:
+```php
+function where_in($fields, array $list = []): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => [<value1>, ..., <valueN>], <field2> => [<value1>, ..., <valueN>]]`, **required**.
+* `list` — список возможных значений заданного поля. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_in('number', ['one', 'two', 'three', 'four'])->get('numbers');
+
+$this->mongo_db->where_in(['number' => ['one', 'two', 'four'], 'type' => ['error', 'warning']])->get('numbers');
+```
+
+### `nin(list)`
+Returns construction based on usage MongoDB `$nin` operators (not exists in array).
+
+**Syntax**:
+```php
+function nin(array $list): array
+```
+
+**Arguments**:
+* `list` — список значений, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['version' => $this->mongo_db->nin(['iOS', 'Android'])]);
+```
+
+### `where_nin(field[, list])`
+`field` value not exists in `list` (as PHP function `in_array()` === `FALSE`).
+
+**Syntax**:
+```php
+function where_nin($fields, array $list = []): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => [<value1>, ..., <valueN>], <field2> => [<value1>, ..., <valueN>]]`, **required**.
+* `list` — список значений, ни одному из которых не должно соответствовать значение заданного поля. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_nin('version', ['ios', 'android'])->get('phones');
+
+$this->mongo_db->where_nin(['version' => ['ios', 'android'], 'type' => ['touch']])->get('phones');
+```
+## Logical operators:
 * or
 * or_where
 * and
