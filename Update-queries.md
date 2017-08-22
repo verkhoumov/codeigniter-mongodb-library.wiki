@@ -351,7 +351,7 @@ function pull($fields, mixed $value = ''): self
 ```php
 $this->mongo_db->pull('vegetables', 'carrots')->update('fruitsCollection');
 
-$this->mongo_db->pull(['fruits' => ['$in' => ['apples', 'oranges']], vegetables => 'carrots'])->update('fruitsCollection');
+$this->mongo_db->pull(['fruits' => ['$in' => ['apples', 'oranges']], 'vegetables' => 'carrots'])->update('fruitsCollection');
 ```
 
 ### `pushAll(field, data[, options])`
