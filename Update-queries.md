@@ -381,14 +381,72 @@ $this->mongo_db->pushAll(
 )->where('_id', 962134)->update('games');
 ```
 
-* push
-* $each (see `addToSetAll` & `pushAll`)
-* $slice (see `pushAll`)
-* $sort (see `pushAll`)
-* $position (see `pushAll`)
+### `push(field[, value])`
+Adds new values to source array.
+
+**Syntax**:
+```php
+function push($fields, $value = ''): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
+* `value` — добавляемое в массив значение. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->push('scores', 89)->update('games');
+
+$this->mongo_db->push(['scores' => 89, 'players' => 6, 'type' => 'basketball'])->update('games');
+```
+
+### `$each`
+See [addToSetAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#addtosetallfield-data) and [pushAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#pushallfield-data-options) methods.
+
+### `$slice`
+See [pushAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#pushallfield-data-options) method.
+
+### `$sort`
+See [pushAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#pushallfield-data-options) method.
+
+### `$position`
+See [pushAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#pushallfield-data-options) method.
 
 ## Bitwise operation:
-* bit
+### `bit(field, type, number)`
+Bitwise operation `$bit`.
+
+**Syntax**:
+```php
+function bit(string $field = '', string $type = '', int $number): self
+```
+
+**Arguments**:
+* `field` — название поля, **required**.
+* `type` — тип операции (`and`, `or`, `xor`), **required**.
+* `number` — число для выполнения операции над исходным числом, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->bit('score', 'and', 50)->update('scores');
+```
 
 ## Isolation operation:
-* isolated
+### `isolated()`
+Prevents a write operation that affects multiple documents from yielding to other reads or writes once the first document is written. By using the `$isolated` option, you can ensure that no client sees the changes until the operation completes or errors out.
+
+**Syntax**:
+```php
+function isolated(): self
+```
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->isolated()->max('scrore', 100)->updateAll('scores');
+```
