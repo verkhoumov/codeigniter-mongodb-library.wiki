@@ -474,15 +474,154 @@ $this->mongo_db->where_nin('version', ['ios', 'android'])->get('phones');
 
 $this->mongo_db->where_nin(['version' => ['ios', 'android'], 'type' => ['touch']])->get('phones');
 ```
+
 ## Logical operators:
-* or
-* or_where
-* and
-* and_where
-* not
-* not_where
-* nor
-* nor_where
+### `or(conditions)`
+Returns construction based on usage MongoDB `$or` operators.
+
+**Syntax**:
+```php
+function or(array $conditions): array
+```
+
+**Arguments**:
+* `conditions` — список условий, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->or(['user.name' => 'Alex', 'city' => 'Moscow', 'years' => $this->mongo_db->gte(18)]);
+```
+
+### `or_where(conditions)`
+List of conditions, where at least one of listed should be fulfilled (`fieldA` = `valueA` OR `fieldB` = `valueB` OR ...).
+
+**Syntax**:
+```php
+function or_where(array $conditions): self
+```
+
+**Arguments**:
+* `conditions` — список условий, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->or_where(['years' => $this->mongo_db->gte(18), 'name' => 'Dima'])->get('users');
+```
+
+### `and(conditions)`
+Returns construction based on usage MongoDB `$and` operators.
+
+**Syntax**:
+```php
+function and(array $conditions): array
+```
+
+**Arguments**:
+* `conditions` — список условий, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->and(['price' => 100, 'type' => 'keyboard']);
+```
+
+### `and_where(conditions)`
+List of all conditions, which should be fulfilled. (`fieldA` = `valueA` AND `fieldB` = `valueB` AND ...).
+
+**Syntax**:
+```php
+function and_where(array $conditions): self
+```
+
+**Arguments**:
+* `conditions` — список условий, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->and_where(['type' => 'keyboard', 'cost' => $this->mongo_db->gt(1980.50)])->get('purchase');
+```
+
+### `not(condition)`
+Returns construction based on usage MongoDB `$not` operators.
+
+**Syntax**:
+```php
+function not($condition): array
+```
+
+**Arguments**:
+* `condition` — условие, которому не должно соответствовать поле, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['price' => $this->mongo_db->not($this->mongo_db->lte(600))]);
+```
+
+### `not_where(field[, condition])`
+Field or list of fields which does not satisfy specified conditions.
+
+**Syntax**:
+```php
+function not_where($fields, mixed $condition = ''): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <condition>, <field2> => <condition>, ...]`, **required**.
+* `condition` — условие, которому не должно соответствовать поле. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->not_where('price', $this->mongo_db->lte(600))->get('collection');
+
+$this->mongo_db->not_where(['item.type' => $this->mongo_db->nin(['phone', 'keyboard']), 'cost' => $this->mongo_db->lt(99.90)])->get('collection');
+```
+
+### `nor(conditions)`
+Returns construction based on usage MongoDB `$nor` operators.
+
+**Syntax**:
+```php
+function nor(array $conditions): array
+```
+
+**Arguments**:
+* `condition` — список условий, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->nor(['price' => 1.99, 'sale' => TRUE]);
+```
+
+### `nor_where(conditions)`
+Detailed information presented in MongoDB [documentation](https://docs.mongodb.com/manual/reference/operator/query/nor/).
+
+**Syntax**:
+```php
+function nor_where(array $conditions): self
+```
+
+**Arguments**:
+* `conditions` — список условий, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->nor_where(['price' => 1.99, 'sale' => TRUE])->get('cart');
+```
 
 ## Element operators: 
 * exists
