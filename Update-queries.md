@@ -227,13 +227,133 @@ $this->mongo_db->setCurrentDate(['article.date' => 'date', 'last_change' => 'tim
 ```
 
 ## Array operations: 
-* $ (see `set`)
-* addToSetAll
-* addToSet
-* pop
-* shift
-* pullAll
-* pull
+### `$` 
+See [**set**](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#setfield-value) method.
+
+### `addToSetAll(field[, data])`
+Adds all elements of array `data` to the end of source array.
+
+**Syntax**:
+```php
+function addToSetAll($fields, array $data = []): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => [<value1>, ... , <valueN>], <field2> => [<value1>, ... , <valueN>], ...]`, **required**.
+* `data` — список элементов в формате `[<value1>, <value2>, ... , <valueN>]`, добавляемых в конец указанного массива. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->addToSetAll('tags', ['iphone', 'samsung', 'nokia'])->updateAll('phones');
+
+$this->mongo_db->addToSetAll(['tags' => ['iphone', 'nokia'], 'authors' => ['Dima', 'Sasha']])->update('phones');
+```
+
+### `addToSet(field[, data])`
+Adds `data` to the end of source array.
+
+**Syntax**:
+```php
+function addToSet($fields, mixed $data = ''): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
+* `data` — элемент, который будет добавлен в конец указанного массив. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->addToSet('days', 'friday')->update('dates');
+
+$this->mongo_db->addToSet(['days' => 'friday', 'months' => ['december', 'november']])->update('dates');
+```
+
+### `pop(field)`
+Deletes last element from array.
+
+**Syntax**:
+```php
+function pop($fields = ''): self
+```
+
+**Arguments**:
+* `field` — название поля или список полей в формате `[<field1>, <field2>, ...]`, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->pop('tags')->update('news');
+
+$this->mongo_db->pop(['tags', 'comments'])->update('news');
+```
+
+### `shift(field)`
+Deletes first element from array.
+
+**Syntax**:
+```php
+function shift($fields = ''): self
+```
+
+**Arguments**:
+* `field` — название поля или список полей в формате `[<field1>, <field2>, ...]`, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->shift('tags')->update('news');
+
+$this->mongo_db->shift(['tags', 'comments'])->updateAll('news');
+```
+
+### `pullAll(field[, data])`
+Deletes all listed elements from array.
+
+**Syntax**:
+```php
+function pullAll($fields, array $data = []): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => [<value1>, ... , <valueN>], <field2> => [<value1>, ... , <valueN>], ...]`, **required**.
+* `data` — список элементов в формате `[<value1>, <value2>, ... , <valueN>]`, которые надо удалить из указанного массива. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->pullAll('fact', ['Jack', 'Ma', 'likes', 'girls', ':)'])->update('facts');
+
+$this->mongo_db->pullAll(['fact' => ['I', 'love', 'my', 'mom'], 'array' => ['one', two]])->update('facts');
+```
+
+### `pull(field[, value])`
+Deletes all listed elements satisfying given conditions from array.
+
+**Syntax**:
+```php
+function pull($fields, mixed $value = ''): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <value1|condition1>, <field2> => <value2|condition2>, ...]`, **required**.
+* `value` — имя удаляемого элемента или условие (все удовлетворяющие условию элементы будут удалены). Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->pull('vegetables', 'carrots')->update('fruitsCollection');
+
+$this->mongo_db->pull(['fruits' => ['$in' => ['apples', 'oranges']], vegetables => 'carrots'])->update('fruitsCollection');
+```
+
 * pushAll
 * push
 * $each (see `addToSetAll` & `pushAll`)
