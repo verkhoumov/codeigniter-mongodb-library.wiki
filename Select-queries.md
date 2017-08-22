@@ -89,8 +89,8 @@ function sort($fields, mixed $sort = 1): self
 **Arguments**:
 * `field` — название поля или массив в формате `[<field1> => <sort>, <field2> => <sort>, ...]`, **required**.
 * `sort` — тип сортировки. Если параметр `field` не является массивом, то **required**.
-  * `DESC`, `-1` or `FALSE` — for descending sorting.
-  * `ASC`, `1` or `TRUE` — for ascending sort.
+  * `'DESC'`, `-1` or `FALSE` — for descending sorting.
+  * `'ASC'`, `1` or `TRUE` — for ascending sort.
 
 **Return**: `self`.
 
