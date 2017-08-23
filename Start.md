@@ -4,7 +4,7 @@
 * MongoDB 3.2+
 
 ## Install
-Для установки скачайте [актуальный релиз](https://github.com/verkhoumov/codeigniter-mongodb-library/releases/latest) и выполните слияние каталога `application` с таким же каталогом в Вашем проекте. Там расположено всего 2 файла:
+In order to install library download [latest release](https://github.com/verkhoumov/codeigniter-mongodb-library/releases/latest) and merge folder `application` with the same folder in your project. There is only 2 files:
 ```
 application/
 ├── config/
