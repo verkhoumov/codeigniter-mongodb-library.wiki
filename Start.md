@@ -44,6 +44,6 @@ If necessary, you can change the values of the following MongoDB manager driver 
 * `READ_PREFERENCE_MODE` — with help of `ReadPreference` namespace. Default is `ReadPreference::RP_PRIMARY`.
 * `READ_CONCERN_LEVEL` — with help of `ReadConcern` namespace. Default is `ReadConcern::LOCAL`.
 
-To change these add-ons, change the value of the corresponding constants in the source code of the file `/ application / libraries / Mongo_db.php`.
+To change these parameters, change the value of the corresponding constants in the source code of the file `/ application / libraries / Mongo_db.php`.
 
 Other driver parameters (`allow_invalid_hostname`, `ca_dir`, `ca_file`, etc.) can be set using the configuration file (см. [driver settings in configuration file](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Config#driver)).
