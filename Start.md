@@ -13,7 +13,7 @@ application/
     └── Mongo_db.php
 ```
 
-_Было решено разместить весь функционал в одном файле, чтобы не работать со множеством пространств имён._
+_Everything is in one file, so there's not need to work with multiple namespaces._
 
 ## Use
 ```php
@@ -33,7 +33,7 @@ $result = $this->mongo_db
 $payment = $this->mongo_db->row_array($result);
 ```
 
-**NOTE**: Обратите внимание, несмотря на то, что используется метод `getOne` для ограничения результата одним документом, далее из полученного результата извлекается этот самый единственный (и при этом первый) документ методом `row_array`. Во-первых, это сохраняет логику приложения — при выполнении запроса Вы будете получать список документов. Во-вторых, метод `getOne` позволяет ограничить результат нативными средствами MongoDB.
+**NOTE**: **NOTE**: Note, although the `getOne` method is used to limit the result to one document, then the most single (and thus the first) document is extracted from the result obtained by the` row_array` method. First, it preserves the logic of the application - when you execute the query, you will receive a list of documents. Secondly, the `getOne` method allows you to restrict the result to native MongoDB.
 
 ## MongoDB driver configuration
 При необходимости Вы можете изменить значения следующих параметров драйвера менеджера MongoDB:
