@@ -624,16 +624,167 @@ $this->mongo_db->nor_where(['price' => 1.99, 'sale' => TRUE])->get('cart');
 ```
 
 ## Element operators: 
-* exists
-* where_exists
-* type
-* where_type
+### `exists(isExists)`
+Returns construction based on usage MongoDB `$exists` operators.
+
+**Syntax**:
+```php
+function exists(bool $exists): array
+```
+
+**Arguments**:
+* `isExists` — необходимо ли присутствие параметра в структуре документа, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['user.country' => $this->mongo_db->exists(TRUE)]);
+```
+
+### `where_exists(field[, isExists])`
+Field or list of fields which must be presented (or not presented) in document.
+
+**Syntax**:
+```php
+function where_exists($fields, bool $exists = FALSE): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <boolean>, <field2> => <boolean>, ...]`, **required**.
+* `isExists` — необходимо ли присутствие параметра в структуре документа. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_exists('user.country', TRUE)->get('users');
+
+$this->mongo_db->where_exists(['user.city' => TRUE, 'user.banned_reason' => FALSE])->get('users');
+```
+
+### `type(type)`
+Returns construction based on usage MongoDB `$type` operators. List of available data types presented in MongoDB [documentation](https://docs.mongodb.com/manual/reference/operator/query/type/).
+
+**Syntax**:
+```php
+function type($type): array
+```
+
+**Arguments**:
+* `type` — формат хранимых в поле данных, указанный в формате MongoDB `BSON type number` или `String alias`, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['js_code' => $this->mongo_db->type('javascript')]);
+```
+
+### `where_type(field[, type])`
+Field or list of fields and data type of values of all fields Double, String, ObjectID, etc). List of available data types presented in MongoDB [documentation](https://docs.mongodb.com/manual/reference/operator/query/type/).
+
+**Syntax**:
+```php
+function where_type($fields, $type = ''): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <BSON type number|String alias>, <field2> => <BSON type number|String alias>, ...]`, **required**.
+* `type` — формат хранимых в поле данных, указанный в формате MongoDB `BSON type number` или `String alias`. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_type('js_code', 'javascript')->get('collection');
+
+$this->mongo_db->where_type(['js_code' => 'javascript', 'create_at' => 'date'])->get('collection');
+```
 
 ## Evaluation operators:
-* mod
-* where_mod
-* regex
-* like
+### `mod(divisor, remainder)`
+Returns construction based on usage MongoDB `$mod` operators.
+
+**Syntax**:
+```php
+function mod(float $divisor, float $remainder): array
+```
+
+**Arguments**:
+* `divisor` is **required**.
+* `remainder` is **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['cost' => $this->mongo_db->mod(4, 2)]);
+```
+
+### `where_mod(field, divisor, remainder)`
+Division of `field` on `divisor` as such that modulo `remainder`. Note that with irrational division problems with result occurs (problem occurs on MongoDB level).
+
+**Syntax**:
+```php
+function where_mod(string $field = '', float $divisor, float $remainder): self
+```
+
+**Arguments**:
+* `field` — название поля, результат деления по модулю которого необходимо проверить, **required**.
+* `divisor` is **required**.
+* `remainder` is **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_mod('cost', 4, 2)->get('collection');
+```
+
+### `regex(regex[, flags][, enableStartWildcard][, enableEndWildcard])`
+Returns regular expression constructed with help of MongoDB\BSON\Regex.
+
+**Syntax**:
+```php
+function regex(string $regex = '', string $flags = 'i', bool $enable_start_wildcard = TRUE, bool $enable_end_wildcard = TRUE): Regex
+```
+
+**Arguments**:
+* `regex` — регулярное выражение, которому должно соответствовать значение поля, **required**.
+* `flags` — regex flags (`i`, `U`, `g`, etc).
+* `enableStartWildcard` — надо ли использовать каретку начала строки.
+* `enableEndWildcard` — надо ли использовать каретку конца строки.
+
+**Return**: `Regex`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['user.name' => $this->mongo_db->regex('Dmitr(i|y)i', iU, FALSE)])->get('users');
+```
+
+### `like(field, regex[, flags][, enableStartWildcard][, enableEndWildcard])`
+Search by `field`, that satisfies specified regular expression.
+
+**Syntax**:
+```php
+function like(string $field = '', string $regex = '', string $flags = 'i', bool $enable_start_wildcard = TRUE, bool $enable_end_wildcard = TRUE): self
+```
+
+**Arguments**:
+* `field` — название поля, значение которого будет проверено на соответствие регулярному выражению, **required**.
+* `regex` — регулярное выражение, которому должно соответствовать значение поля, **required**.
+* `flags` — regex flags (`i`, `U`, `g`, etc).
+* `enableStartWildcard` — надо ли использовать каретку начала строки.
+* `enableEndWildcard` — надо ли использовать каретку конца строки.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->like('user.name', 'alex')->get('users');
+```
+
 * where_text ($language, $caseSensitive, $diacriticSensitive)
 * textScore
 * textScore_sort
