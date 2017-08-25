@@ -1209,9 +1209,35 @@ $this->mongo_db->findOne_elemMatch(['students' => ['school' => 102, 'age' => $th
 ```
 
 ### `$meta`
-See **[textScore]()** and `textScore_sort` methods.
+See **[textScore](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#textscoreresultfield-sort)** and **[textScore_sort](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#textscore_sortresultfield)** methods.
 
-* slice
+### `slice(field[, slice])`
+Slice array.
+
+**Syntax**:
+```php
+function slice($fields, $slice = 0): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <slice>, <field2> => <slice>, ...]`, **required**.
+* `slice` — параметры среза массива. Если параметр `field` не является массивом, то **required**.
+  * `10` (positive number) — returns first 10 elements of array.
+  * `-10` (negative number) — returns last 10 elements of array.
+  * `[3, 10]` — skips first 3 elements and returns after next 10.
+  * `[-23, -10]` — skips last 23 elements and returns previous 10.
+  * Same with `[-x, y]`, `[x, -y]`.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->slice('comments', -5)->get('news');
+
+$this->mongo_db->slice('comments', [20, 10])->get('news');
+
+$this->mongo_db->slice(['comments' => 3, likes => [-15, 10]])->get('news');
+```
 
 ## Sort: 
 ### `sort(field[, sort])`
@@ -1238,12 +1264,142 @@ $this->mongo_db->sort(['likes' => 'desc', '_id' => FALSE])->get('users');
 ```
 
 ## Limit & Offset: 
-* limit
-* offset
+### `limit(value)`
+Limits query results.
+
+**Syntax**:
+```php
+function limit(int $limit): self
+```
+
+**Arguments**:
+* `value` — количество документов, которые надо оставить в результатах запроса, по-умолчанию `999999`, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->limit(15)->get('gamers');
+```
+
+### `offset(value)`
+Skips specified amount of query results.
+
+**Syntax**:
+```php
+function offset(int $offset): self
+```
+
+**Arguments**:
+* `value` — количество документов, которые надо пропустить в результатах запроса, не может быть меньше 0, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->offset(5)->get('collection');
+```
 
 ## Execute select queries: 
-* get
-* getWhere
-* getOne
-* getOneWhere
-* count
+### `get(collection[, options])`
+Initializes query to get one or more documents.
+
+**Syntax**:
+```php
+function get(string $collection = '', array $options = []): array
+```
+
+**Arguments**:
+* `collection` — название коллекции, **required**.
+* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where('user.name', 'Dmitriy')->get('users');
+
+$this->mongo_db->where('user.name', 'Dmitriy')->where_beth('user.years', 18, 35)->get('users', ['awaitData' => TRUE]);
+
+$this->mongo_db->where(['user.name' => 'Dmitriy', 'user.years' => $this->mongo_db->beth(18, 35)])->sort('_id', 'desc')->limit(10)->get('users', ['awaitData' => TRUE]);
+```
+
+### `getWhere(collection, where[, options])`
+Initializes query to get one or more documents.
+
+**Syntax**:
+```php
+function getWhere(string $collection = '', array $where = [], array $options = []): array
+```
+
+**Arguments**:
+* `collection` — название коллекции, **required**.
+* `where` — параметры поиска (метод **[where](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#wherefield-value)**), **required**.
+* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->getWhere('users', ['user.name' => 'Alexter']);
+```
+
+### `getOne(collection[, options])`
+Initializes query to get first document.
+
+**Syntax**:
+```php
+function getOne(string $collection = '', array $options = []): array
+```
+
+**Arguments**:
+* `collection` — название коллекции, **required**.
+* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where('phone.os', 'iOS')->sort('likes', -1)->getOne('phones');
+```
+
+### `getOneWhere(collection, where[, options])`
+Initializes query with search condition to get first document.
+
+**Syntax**:
+```php
+function getOneWhere(string $collection = '', array $where = [], array $options = []): array
+```
+
+**Arguments**:
+* `collection` — название коллекции, **required**.
+* `where` — параметры поиска (метод **[where](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#wherefield-value)**), **required**.
+* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->getOneWhere('news', ['stars' => ['$gt' => 10]]);
+```
+
+### `count(collection[, options])`
+Initializes query to get number of found documents.
+
+**Syntax**:
+```php
+function count(string $collection = '', array $options = []): int
+```
+
+**Arguments**:
+* `collection` — название коллекции, **required**.
+* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+
+**Return**: `integer`.
+
+**Example of use**:
+```php
+$this->mongo_db->count('news');
+
+$this->mongo_db->count('news', ['noCursorTimeout' => TRUE, 'offset' => 50]);
+```
