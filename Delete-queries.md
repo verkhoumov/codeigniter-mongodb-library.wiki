@@ -8,7 +8,7 @@ function delete(string $collection = '', array $options = []): bool
 
 **Arguments**:
 * `collection` — название коллекции, из которой будет удалён документ, **required**.
-* `options` — параметры операции удаления.
+* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-bulkwrite.delete.php) (`deleteOptions`) на **PHP.NET**.
 
 **Return**: будет возвращён статус операции, `TRUE` or `FALSE`.
 
@@ -27,7 +27,7 @@ function deleteAll(string $collection = '', array $options = []): bool
 
 **Arguments**:
 * `collection` — название коллекции, из которой будут удалены все удовлетворяющие условям поиска документы, **required**.
-* `options` — параметры операции удаления.
+* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-bulkwrite.delete.php) (`deleteOptions`) на **PHP.NET**.
 
 **Return**: будет возвращён статус операции, `TRUE` or `FALSE`.
 
