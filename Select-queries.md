@@ -785,36 +785,432 @@ function like(string $field = '', string $regex = '', string $flags = 'i', bool 
 $this->mongo_db->like('user.name', 'alex')->get('users');
 ```
 
-* where_text ($language, $caseSensitive, $diacriticSensitive)
-* textScore
-* textScore_sort
-* js
-* where_js
+### `where_text(text[, options])`
+Full text search.
+
+**Syntax**:
+```php
+function where_text(string $text, array $options = []): self
+```
+
+**Arguments**:
+* `text` — поисковая строка, **required**.
+* `options` — опции полнотекстового поиска.
+  * `language` (`$language`) — search language [MongoDB docs](https://docs.mongodb.com/manual/reference/text-search-languages/#text-search-languages).
+  * `case` (`$caseSensitive`) — case sensitive, by default is `FALSE`.
+  * `diacritic` (`$diacriticSensitive`) — diacritic symbols sensitive, by default is `FALSE`.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_text('cake', ['caseSensitive' => TRUE])->get('collection');
+```
+
+### `textScore_sort(resultField)`
+Used when full text search for sorting results.
+
+**Syntax**:
+```php
+function textScore_sort(string $result_field = ''): self
+```
+
+**Arguments**:
+* `resultField` — field name with relevant value of search result, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_text('tea cup')->textScore('score')->textScore_sort('score')->get('book');
+```
+
+### `textScore(resultField[, sort])`
+Used when full text search for recording text relevant value of each found document to specified field.
+
+**Syntax**:
+```php
+function textScore(string $result_field = '', bool $sort = FALSE): self
+```
+
+**Arguments**:
+* `resultField` — field name, place where text relevant value will be recorded, **required**.
+* `sort` — should sort search results by relevant value?
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_text('tea cup')->textScore('score', TRUE)->get('book');
+```
+
+### `js(JavaScript)`
+Returns construction based on usage MongoDB `$where` operators.
+
+**Syntax**:
+```php
+function js(string $js = ''): array
+```
+
+**Arguments**:
+* `JavaScript` — JavaScript function as string, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->js('function() { return (this.credits == this.debits) }');
+```
+
+### `where_js(JavaScript)`
+Use JavaScript to search documents.
+
+**Syntax**:
+```php
+function where_js(string $js = ''): self
+```
+
+**Arguments**:
+* `JavaScript` — JavaScript function as string, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_js('function() { return (this.credits == this.debits) }')->get('economics');
+```
 
 ## Geospatial operators:
 Not implemented. Sorry.
 
 ## Array operators:
-* all
-* where_all
-* elemMatch
-* where_elemMatch
-* size
-* where_size
+### `all(list)`
+Returns construction based on usage of MongoDB `$all` operator.
+
+**Syntax**:
+```php
+function all(array $list): array
+```
+
+**Arguments**:
+* `list` — список элементов, которые должен содержать массив, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['article.tags' => $this->mongo_db->all(['news', 'yellow', 'trades'])])->get('news');
+```
+
+### `where_all(field[, list])`
+Field contains each value.
+
+**Syntax**:
+```php
+function where_all($fields, array $list = []): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => [<value1>, ... , <valueN>], <field2> => [<value1>, ... , <valueN>], ...]`, **required**.
+* `list` — список элементов, которые должен содержать массив. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_all('tags', ['news', 'war', 'people'])->get('articles');
+
+$this->mongo_db->where_all(['tags' => ['news', 'war', 'people'], 'authors' => ['Dima', 'Alex']])->get('articles');
+```
+
+### `elemMatch(list)`
+Returns construction based on usage of MongoDB `$elemMatch` operator.
+
+**Syntax**:
+```php
+function elemMatch(array $list): array
+```
+
+**Arguments**:
+* `list` — список условий, которым должен соответствовать каждый элемент массива, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['stats.usersOfDay' => $this->mongo_db->elemMatch([$this->mongo_db->gt(10), $this->mongo_db->lt(50)])])->get('conversion');
+```
+
+### `where_elemMatch(field[, list])`
+Checks each array element with given condition.
+
+**Syntax**:
+```php
+function where_elemMatch($fields, array $list = []): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => [<query1>, ... , <queryN>], <field2> => [<query1>, ... , <queryN>], ...]`, **required**.
+* `list` — список условий, которым должен соответствовать каждый элемент массива. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_elemMatch('results', [$this->mongo_db->gt(10), $this->mongo_db->lt(50)])->get('news');
+
+$this->mongo_db->where_elemMatch(['res' => [$this->mongo_db->gt(10), $this->mongo_db->lt(50)], 'tags' => ['$in' => ['tag1', 'tag2']]])->get('news');
+```
+
+### `size(size)`
+Returns construction based on usage of MongoDB `$size` operator.
+
+**Syntax**:
+```php
+function size(int $size): array
+```
+
+**Arguments**:
+* `size` — количество элементов, которому должен соответствовать массив, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['some.array' => $this->mongo_db->size(5)])->get('collection');
+```
+
+### `where_size(field[, size])`
+Находит массивы заданного размера.
+
+**Syntax**:
+```php
+function where_size($fields, int $size = 0): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
+* `size` — количество элементов, которому должен соответствовать массив. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_size('some.array', 5)->get('users');
+
+$this->mongo_db->where_size(['user.news' => 10, 'user.tags' => 8])->get('users');
+```
 
 ## Bitwise operators:
-* bitsAllSet
-* where_bitsAllSet
-* bitsAnySet
-* where_bitsAnySet
-* bitsAllClear
-* where_bitsAllClear
-* bitsAnyClear
-* where_bitsAnyClear
+### `bitsAllSet(data)`
+Returns construction based on usage of MongoDB `$bitsAllSet` operator.
+
+**Syntax**:
+```php
+function bitsAllSet($data = ''): array
+```
+
+**Arguments**:
+* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['bit' => $this->mongo_db->bitsAllSet(35)])->get('collection');
+
+$this->mongo_db->where(['bit' => $this->mongo_db->bitsAllSet([1, 5])])->get('collection');
+```
+
+### `where_bitsAllSet(field[, data])`
+Bitwise operation `$bitsAllSet`.
+
+**Syntax**:
+```php
+function where_bitsAllSet(string $field = '', $data = ''): self
+```
+
+**Arguments**:
+* `field` — название поля, **required**.
+* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_bitsAllSet('bit', 35)->get('collection');
+
+$this->mongo_db->where_bitsAllSet('bit', [1, 5])->get('collection');
+```
+
+### `bitsAnySet(data)`
+Returns construction based on usage of MongoDB `$bitsAnySet` operator.
+
+**Syntax**:
+```php
+function bitsAnySet($data = ''): array
+```
+
+**Arguments**:
+* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['bit' => $this->mongo_db->bitsAnySet(22)])->get('collection');
+
+$this->mongo_db->where(['bit' => $this->mongo_db->bitsAnySet([3, 8])])->get('collection');
+```
+
+### `where_bitsAnySet(field[, data])`
+Bitwise operation `$bitsAnySet`.
+
+**Syntax**:
+```php
+function where_bitsAnySet(string $field = '', $data = ''): self
+```
+
+**Arguments**:
+* `field` — название поля, **required**.
+* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_bitsAnySet('bit', 35)->get('collection');
+
+$this->mongo_db->where_bitsAnySet('bit', [1, 5])->get('collection');
+```
+
+### `bitsAllClear(data)`
+Returns construction based on usage of MongoDB `$bitsAllClear` operator.
+
+**Syntax**:
+```php
+function bitsAllClear($data = ''): array
+```
+
+**Arguments**:
+* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['bit' => $this->mongo_db->bitsAllClear(47)])->get('collection');
+
+$this->mongo_db->where(['bit' => $this->mongo_db->bitsAllClear([2, 7])])->get('collection');
+```
+
+### `where_bitsAllClear(field[, data])`
+Bitwise operation `$bitsAllClear`.
+
+**Syntax**:
+```php
+function where_bitsAllClear(string $field = '', $data = ''): self
+```
+
+**Arguments**:
+* `field` — название поля, **required**.
+* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_bitsAllClear('bit', 35)->get('collection');
+
+$this->mongo_db->where_bitsAllClear('bit', [1, 5])->get('collection');
+```
+
+### `bitsAnyClear(data)`
+Returns construction based on usage of MongoDB `$bitsAnyClear` operator.
+
+**Syntax**:
+```php
+function bitsAnyClear($data = ''): array
+```
+
+**Arguments**:
+* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+
+**Return**: `array`.
+
+**Example of use**:
+```php
+$this->mongo_db->where(['bit' => $this->mongo_db->bitsAnyClear(47)])->get('collection');
+
+$this->mongo_db->where(['bit' => $this->mongo_db->bitsAnyClear([2, 7])])->get('collection');
+```
+
+### `where_bitsAnyClear(field[, data])`
+Bitwise operation `$bitsAnyClear`.
+
+**Syntax**:
+```php
+function where_bitsAnyClear(string $field = '', $data = ''): self
+```
+
+**Arguments**:
+* `field` — название поля, **required**.
+* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->where_bitsAnyClear('bit', 35)->get('collection');
+
+$this->mongo_db->where_bitsAnyClear('bit', [1, 5])->get('collection');
+```
 
 ## Projection operators: 
-* findOne
-* findOne_elemMatch
+### `findOne(field)`
+Returns only first element of array satisfying given conditions.
+
+**Syntax**:
+```php
+function findOne($fields): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1>, <field2>, ..., <fieldN>]`, **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->findOne('prices')->get('cart');
+
+$this->mongo_db->findOne(['prices', 'tags'])->get('cart');
+```
+
+### `findOne_elemMatch(field[, conditions])`
+Returns only first element of array satisfying given conditions. For better understanding see MongoDB [documentation](https://docs.mongodb.com/manual/reference/operator/projection/elemMatch/).
+
+**Syntax**:
+```php
+function findOne_elemMatch($fields, array $conditions = []): self
+```
+
+**Arguments**:
+* `field` — название поля или массив в формате `[<field1> => <conditions>, <field2> => <conditions>, ...]`, **required**.
+* `conditions` — условия, которым должны соответствовать элементы массива. Если параметр `field` не является массивом, то **required**.
+
+**Return**: `self`.
+
+**Example of use**:
+```php
+$this->mongo_db->findOne_elemMatch('students', ['school' => 102])->get('school');
+
+$this->mongo_db->findOne_elemMatch(['students' => ['school' => 102, 'age' => $this->mongo_db->gte(18)], 'teachers' => ['age' => $this->mongo_db->gte(30)]])->get('school');
+```
+
+### `$meta`
+See **[textScore]()** and `textScore_sort` methods.
+
 * slice
 
 ## Sort: 
