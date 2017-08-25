@@ -8,8 +8,8 @@ function update(string $collection = '', array $options = []): bool
 ```
 
 **Arguments**:
-* `collection` — , **required**.
-* `options` — .
+* `collection` — название коллекции, **required**.
+* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-bulkwrite.update.php) (`updateOptions`) на **PHP.NET**.
 
 **Return**: status of operation, `TRUE` or `FALSE`.
 
@@ -27,8 +27,8 @@ function updateAll(string $collection = '', array $options = []): bool
 ```
 
 **Arguments**:
-* `collection` — , **required**.
-* `options` — .
+* `collection` — название коллекции, **required**.
+* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-bulkwrite.update.php) (`updateOptions`) на **PHP.NET**.
 
 **Return**: status of operation, `TRUE` or `FALSE`.
 
