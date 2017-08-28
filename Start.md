@@ -1,5 +1,5 @@
 ## Requirements
-* PHP 7.1+
+* PHP 7.1+, PECL extension
 * CodeIgniter 3+
 * MongoDB 3.2+
 
@@ -33,7 +33,7 @@ $result = $this->mongo_db
 $payment = $this->mongo_db->row_array($result);
 ```
 
-**NOTE**: **NOTE**: Note, although the `getOne` method is used to limit the result to one document, then the most single (and thus the first) document is extracted from the result obtained by the` row_array` method. First, it preserves the logic of the application - when you execute the query, you will receive a list of documents. Secondly, the `getOne` method allows you to restrict the result to native MongoDB.
+**NOTE**: Although the `getOne` method is used to limit the result to one document, then the most single (and thus the first) document is extracted from the result obtained by the `row_array` method. First, it preserves the logic of the application - when you execute the query, you will receive a list of documents. Secondly, the `getOne` method allows you to restrict the result to native MongoDB.
 
 ## MongoDB driver configuration
 If necessary, you can change the values of the following MongoDB manager driver parameters:
@@ -44,6 +44,6 @@ If necessary, you can change the values of the following MongoDB manager driver 
 * `READ_PREFERENCE_MODE` — with help of `ReadPreference` namespace. Default is `ReadPreference::RP_PRIMARY`.
 * `READ_CONCERN_LEVEL` — with help of `ReadConcern` namespace. Default is `ReadConcern::LOCAL`.
 
-To change these parameters, change the value of the corresponding constants in the source code of the file `/ application / libraries / Mongo_db.php`.
+To change these parameters, change the value of the corresponding constants in the source code of the file `/application/libraries/Mongo_db.php`.
 
-Other driver parameters (`allow_invalid_hostname`, `ca_dir`, `ca_file`, etc.) can be set using the configuration file (см. [driver settings in configuration file](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Config#driver)).
+Other driver parameters (`allow_invalid_hostname`, `ca_dir`, `ca_file`, etc.) can be set using the configuration file (see [driver settings in configuration file](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Config#driver)).
