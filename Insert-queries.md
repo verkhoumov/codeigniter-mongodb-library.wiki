@@ -37,8 +37,8 @@ function insertAll(string $collection = '', array $documents = []): array
 ```
 
 **Arguments**:
-* `collection` — название коллекции, в которую будет добавлен новый документ, **required**.
-* `document` — добавляемые данные, **required**.
+* `collection` — название коллекции, в которую будут добавлены новые документы, **required**.
+* `documents` — список документов в формате `[[Document1], [Document2], ..., [DocumentN]]`, **required**.
 
 **Return**: в качестве результата будет возвращён массив с ID в том же порядке, в котором были добавлены документы.
 
