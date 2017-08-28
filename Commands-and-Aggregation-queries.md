@@ -30,7 +30,7 @@ function aggregate(string $collection = '', array $pipeline = [], array $options
 **Arguments**:
 * `collection` — название коллекции, **required**.
 * `pipeline` — запрос агрегации, **required**.
-* `options` — опции агрегации.
+* `options` — параметры агрегации. Полный список параметров можно найти в [официальной документации](https://docs.mongodb.com/manual/reference/method/db.collection.aggregate/#db.collection.aggregate) (`options`) MongoDB.
 
 **Return**: массив с результатами выполнения агрегации.
 
