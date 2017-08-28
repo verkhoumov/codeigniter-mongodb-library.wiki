@@ -156,9 +156,9 @@ $this->mongo_db->reconnect([
 #### NOTE #4: possible values of `db_options`
 Список всех доступных параметров: `appname`, `authMechanism`, `authMechanismProperties`, `authSource`, `canonicalizeHostname`, `connectTimeoutMS`, `gssapiServiceName`, `heartbeatFrequencyMS`, `journal`, `localThresholdMS`, `maxStalenessSeconds`, `password`, `readConcernLevel`, `readPreference`, `readPreferenceTags`, `replicaSet`, `safe`, `serverSelectionTimeoutMS`, `serverSelectionTryOnce`, `slaveOk`, `socketCheckIntervalMS`, `socketTimeoutMS`, `ssl`, `username`, `w`, `wTimeoutMS`.
 
-Более подробную информацию по параметрам `db_options` можно найти в официальной документации на **PHP.NET** ([#mongodb-driver-manager.construct-options](http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-options)).
+Более подробную информацию по параметрам `db_options` можно найти в [официальной документации](http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-options) на **PHP.NET**.
 
 ### `driver`
 Список всех доступных параметров: `allow_invalid_hostname`, `ca_dir`, `ca_file`, `crl_file`, `pem_file`, `pem_pwd`, `context`, `weak_cert_validation`.
 
-Более подробную информацию по параметрам `driver` можно найти в официальной документации на **PHP.NET** ([#mongodb-driver-manager.construct-driveroptions](http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-driveroptions)).
+Более подробную информацию по параметрам `driver` можно найти в [официальной документации](http://php.net/manual/en/mongodb-driver-manager.construct.php#mongodb-driver-manager.construct-driveroptions) на **PHP.NET**.
