@@ -83,6 +83,9 @@ $myCar = $this->mongo_db->row_array($result);
 // Информация о третьем автомобиле (index is 2).
 $myThirdCar = $this->mongo_db->row_array($result, 2);
 
-// Можно обойтись без row_array():
-$mySecondCar = $result[1]; // но тогда необходимо делать проверки, выполняемые методом.
+// Можно обойтись без row_array()...
+$mySecondCar = $result[1];
+
+// ...но тогда необходимо самостоятельно делать проверки, 
+// выполняемые методом row_array().
 ```
