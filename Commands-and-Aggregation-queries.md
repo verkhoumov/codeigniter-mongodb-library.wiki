@@ -13,7 +13,10 @@ function command(array $command = []): array
 
 **Example of use**:
 ```php
-$this->mongo_db->command(['serverStatus' => TRUE, 'rangeDeleter' => TRUE]);
+$result = $this->mongo_db->command([
+    'serverStatus' => TRUE, 
+    'rangeDeleter' => TRUE
+]);
 ```
 
 ### `aggregate(collection, pipeline[, options])`
@@ -33,5 +36,18 @@ function aggregate(string $collection = '', array $pipeline = [], array $options
 
 **Example of use**:
 ```php
-$this->mongo_db->aggregate('orders', ['$project' => ['cusip' => 1, 'date' => 1, 'price' => 1, '_id' => 0 ]], ['allowDiskUse' => TRUE]);
+$this->mongo_db->aggregate(
+    'orders',
+    [
+        '$project' => [
+            'cusip' => 1, 
+            'date' => 1, 
+            'price' => 1, 
+            '_id' => 0 
+        ]
+    ],
+    [
+        'allowDiskUse' => TRUE
+    ]
+);
 ```
