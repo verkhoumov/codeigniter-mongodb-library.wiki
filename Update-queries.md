@@ -219,9 +219,19 @@ function set($fields, mixed $value = ''): self
 
 **Example of use**:
 ```php
-$this->mongo_db->set('title', 'Super news')->where('_id' => 999)->update('news');
-
-$this->mongo_db->set(['tags' => ['tagA', 'tagB', 'tagC'], 'title' => 'Super news', 'rank' => 0])->updateAll('news');
+// Устанавливаем новый заголовок для новости.
+$updateStatus = $this->mongo_db
+    ->set('title', 'Best of the title in the world!')
+    ->where('_id' => 17)
+    ->update('news');
+```
+```php
+// Установка нескольких параметров для документов, найденных по регулярному выражению.
+$updateStatus = $this->mongo_db->set([
+    'tags'  => ['CodeIgniter', 'PHP', 'MongoDB', '2017'],
+    'title' => 'CodeIgniter MongoDB Library',
+    'rank'  => 7.43
+])->like('title', '.*CodeIgniter.*')->updateAll('news');
 ```
 
 ### `unset(field)`
@@ -239,9 +249,15 @@ function unset($fields): self
 
 **Example of use**:
 ```php
-$this->mongo_db->unset('phone.cost')->update('phones');
-
-$this->mongo_db->unset(['city.code', 'city.attitude'])->update('cities');
+// Удаляем поле с информацией о версии операционной системы.
+$updateStatus = $this->mongo_db->unset('sysinfo.OS.version')->updateAll('phones');
+```
+```php
+// Удаляем широту и долготу для всех городов.
+$updateStatus = $this->mongo_db->unset([
+    'longitude',
+    'latitude'
+])->updateAll('cities');
 ```
 
 ### `min(field[, number])`
@@ -260,9 +276,26 @@ function min($fields, float $number = 0): self
 
 **Example of use**:
 ```php
-$this->mongo_db->min('count', 10)->update('cart');
+// Уменьшаем цену до 450 рублей для всех услуг, стоимость которых <= 500 рублей.
+$this->mongo_db->min('price', 450)->where_lte('price', 500);
 
-$this->mongo_db->min(['count' => 50, 'price' => 999])->update('cart');
+$updateStatus = $this->mongo_db->updateAll('services');
+```
+```php
+// Уменьшаем минимальную и максимальную стоимость услуги 
+// до 450 и 650 рублей, если их изначальные значения не 
+// превышают 500 и 700 рублей соответственно.
+$this->mongo_db
+    ->min([
+        'price.min' => 450,
+        'price.max' => 650
+    ])
+    ->and_where([
+        'price.min' => $this->mongo_db->lte(500),
+        'price.max' => $this->mongo_db->lte(700)
+    ]);
+
+$updateStatus = $this->mongo_db->updateAll('services');
 ```
 
 ### `max(field[, number])`
@@ -281,9 +314,18 @@ function max($fields, float $number = 0): self
 
 **Example of use**:
 ```php
-$this->mongo_db->max('cost', 2000)->update('cart');
-
-$this->mongo_db->max(['cost' => 2000, 'stars' => 15])->update('cart');
+// Увеличиваем баланс пользователя с ID = 362 до 2000 рублей, если он меньше.
+$updateStatus = $this->mongo_db->max('balance', 2000)->where('_id', 362)->update('users');
+```
+```php
+// Уменьшаем скидку до 5% и увеличиваем общую стоимость товара 
+// до 975.25 рублей для корзины с ID = 932 и одним товаром для заказа.
+$updateStatus = $this->mongo_db
+    ->min('discount', 0.05)
+    ->max(['summary' => 975.25])
+    ->where('_id', 932)
+    ->where_size('goods', 1)
+    ->update('cart');
 ```
 
 ### `setCurrentDate(field[, type])`
@@ -302,9 +344,15 @@ function setCurrentDate($fields, string $type = ''): self
 
 **Example of use**:
 ```php
-$this->mongo_db->setCurrentDate('article.date', 'date')->updateAll('news');
-
-$this->mongo_db->setCurrentDate(['article.date' => 'date', 'last_change' => 'timestamp'])->where('_id', 19)->update('news');
+// Обновляем дату изменения новостного материала с ID = 633.
+$updateStatus = $this->mongo_db->setCurrentDate('updated', 'date')->where('_id', 633)->update('news');
+```
+```php
+// Обновляем дату создания и время изменения всех новостных материалов.
+$updateStatus = $this->mongo_db->setCurrentDate([
+    'created' => 'date', 
+    'changed' => 'timestamp'
+])->updateAll('news');
 ```
 
 ## Array operations: 
