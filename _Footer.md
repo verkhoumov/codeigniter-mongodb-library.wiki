@@ -1,1 +1,1 @@
-### NOTE: Dear user, at the moment I'm writing a detailed WIKI and translating it into English.
+**Dear user, at the moment I'm writing a detailed WIKI and translating it into English.**
