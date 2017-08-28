@@ -564,11 +564,33 @@ function pushAll(string $field = '', array $data = [], array $options = []): sel
 
 **Example of use**:
 ```php
-$this->mongo_db->pushAll(
+// Добавить игроков в игру с ID = 100 и отсортировать их по убыванию.
+$updateStatus = $this->mongo_db
+    ->pushAll(
 	'players', 
-	['Dmitriy', 'Alex', 'John'], 
+	['Dmitriy', 'Alexander', 'Git'], 
 	['sort' => 'DESC']
-)->where('_id', 962134)->update('games');
+    )
+    ->where('_id', 100)
+    ->update('games');
+
+// То же самое, только список игроков имеет более сложную структуру.
+// Обратите внимание на то, как теперь организована сортировка.
+$updateStatus = $this->mongo_db
+    ->pushAll(
+        'players', 
+        [
+            ['nickname' => 'Dmitriy',   'score' => 33],
+            ['nickname' => 'Alexander', 'score' => 37],
+            ['nickname' => 'Git',       'score' => 26]
+        ], 
+        [
+            'sort'  => ['score' => -1],
+            'slice' => 3
+        ]
+    )
+    ->where('_id', 100)
+    ->update('games');
 ```
 
 ### `push(field[, value])`
@@ -587,9 +609,21 @@ function push($fields, $value = ''): self
 
 **Example of use**:
 ```php
-$this->mongo_db->push('scores', 89)->update('games');
-
-$this->mongo_db->push(['scores' => 89, 'players' => 6, 'type' => 'basketball'])->update('games');
+// Добавляем в первую найденную игру нового игрока.
+$updateStatus = $this->mongo_db->push('players', 'Jack Ma')->update('games');
+```
+```php
+// Добавляем нового игрока и сводную информацию в статистику 
+// относительно текущей временной метки.
+$updateStatus = $this->mongo_db
+    ->push([
+        'players'       => 'Jack Ma',
+        'stats.time'    => $this->mongo_db->time(),
+        'stats.players' => 89, 
+        'stats.score'   => 1937
+    ])
+    ->where('_id', 5)
+    ->update('games');
 ```
 
 ### `$each`
