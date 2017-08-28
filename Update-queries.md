@@ -656,7 +656,7 @@ function bit(string $field = '', string $type = '', int $number): self
 
 **Example of use**:
 ```php
-$this->mongo_db->bit('score', 'and', 50)->update('scores');
+$updateStatus = $this->mongo_db->bit('score', 'and', 50)->updateAll('games');
 ```
 
 ## Isolation operation:
@@ -672,5 +672,5 @@ function isolated(): self
 
 **Example of use**:
 ```php
-$this->mongo_db->isolated()->max('scrore', 100)->updateAll('scores');
+$updateStatus = $this->mongo_db->isolated()->max('score', 2000)->updateAll('games');
 ```
