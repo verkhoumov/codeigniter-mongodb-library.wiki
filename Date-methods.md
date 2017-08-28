@@ -1,5 +1,5 @@
 ### `date([time])`
-Create date by MongoDB\BSON\UTCDatetime.
+Create date by `MongoDB\BSON\UTCDatetime`.
 
 **Syntax**:
 ```php
