@@ -44,7 +44,7 @@ function updateAll(string $collection = '', array $options = []): bool
 $this->mongo_db
     ->set([
         'colors.exterior' => 'Alpine White',
-        'status' => 0
+        'status'          => 0
     ])
     ->where('make', 'BMW')
     ->where('model', 'M760');
@@ -70,9 +70,22 @@ function inc($fields, float $number = 0): self
 
 **Example of use**:
 ```php
-$this->mongo_db->inc('phone.cost', -75.50)->where('phone-cost', 500)->update('cart');
+// Снизить стоимость первого найденного в корзине телефона 
+// на 75.50 рублей, если его стоимость равна 500 рублям.
+$updateStatus = $this->mongo_db
+    ->inc('phone.cost', -75.50)
+    ->where('phone.cost', 500)
+    ->update('cart');
+```
+```php
+// Увеличить стоимость всех телефонов в корзине на 25 рублей 
+// и понизить приоритет на 1.
+$this->mongo_db->inc([
+    'phone.cost'     => 25,
+    'phone.priority' => -1
+]);
 
-$this->mongo_db->inc(['phone.cost' => 25, 'phone.priority' => -1])->update('cart');
+$updateStatus = $this->mongo_db->updateAll('cart');
 ```
 
 ### `mul(field[, number])`
@@ -91,9 +104,20 @@ function mul($fields, float $number = 0): self
 
 **Example of use**:
 ```php
-$this->mongo_db->mul('money', 2)->update('course');
+// Увеличить баланс всех пользователей в 1.5 раза.
+$updateStatus = $this->mongo_db->mul('balance', 1.5)->updateAll('users');
+```
+```php
+// Уменьшить баланс на 5% и ежедневный бонус на 25% ...
+$this->mongo_db
+    ->mul([
+        'balance'    => 0.95, 
+        'dailyBonus' => 0.75
+    ])
+    ->where_gte('dailyBonus', 400)
 
-$this->mongo_db->mul(['money' => 2, 'rubbles' => 0.9])->update('course');
+// ... для всех пользователей с ежедневным бонусом >= 400 рублей.
+$updateStatus = $this->mongo_db->updateAll('users');
 ```
 
 ### `rename(old[, new])`
@@ -112,9 +136,16 @@ function rename($olds, string $new = ''): self
 
 **Example of use**:
 ```php
-$this->mongo_db->rename('tags', 'tag_list')->update('news');
-
-$this->mongo_db->rename(['tag_list' => 'tags', 'news.title' => 'news.head', 'popularity' => 'stars'])->update('news');
+// Изменение название поля `tags` в `tagsList`.
+$updateStatus = $this->mongo_db->rename('tags', 'tagsList')->updateAll('news');
+```
+```php
+// Изменение названия для нескольких полей.
+$updateStatus = $this->mongo_db->rename([
+    'tagsList'   => 'tags',
+    'pageTitle'  => 'header',
+    'popularity' => 'stars'
+])->updateAll('news');
 ```
 
 ### `setOnInsert(field[, value])`
