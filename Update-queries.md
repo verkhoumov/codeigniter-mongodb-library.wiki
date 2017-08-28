@@ -315,7 +315,10 @@ function max($fields, float $number = 0): self
 **Example of use**:
 ```php
 // Увеличиваем баланс пользователя с ID = 362 до 2000 рублей, если он меньше.
-$updateStatus = $this->mongo_db->max('balance', 2000)->where('_id', 362)->update('users');
+$updateStatus = $this->mongo_db
+    ->max('balance', 2000)
+    ->where('_id', 362)
+    ->update('users');
 ```
 ```php
 // Уменьшаем скидку до 5% и увеличиваем общую стоимость товара 
@@ -345,7 +348,10 @@ function setCurrentDate($fields, string $type = ''): self
 **Example of use**:
 ```php
 // Обновляем дату изменения новостного материала с ID = 633.
-$updateStatus = $this->mongo_db->setCurrentDate('updated', 'date')->where('_id', 633)->update('news');
+$updateStatus = $this->mongo_db
+    ->setCurrentDate('updated', 'date')
+    ->where('_id', 633)
+    ->update('news');
 ```
 ```php
 // Обновляем дату создания и время изменения всех новостных материалов.
