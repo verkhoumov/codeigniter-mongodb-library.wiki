@@ -23,7 +23,7 @@ $deleteStatus = $this->mongo_db->where('_id', 2953)->delete('news');
 ```
 
 ### `deleteAll(collection[, options])`
-Deletes **all** found documents from collection.
+Deletes **all** found documents from collection. Для реализации метода в `options` автоматически подставляется параметр `limit` в значении `FALSE`.
 
 **Syntax**:
 ```php
