@@ -16,9 +16,10 @@ function insert(string $collection = '', array $document = []): string
 ```php
 // Добавление пустого документа.
 $insertId = $this->mongo_db->insert('users');
-
+```
+```php
 // Добавление документа с информацией о пользователе.
-$anotherInsertId = $this->mongo_db->insert('users', [
+$insertId = $this->mongo_db->insert('users', [
     '_id' => $this->mongo_db->create_document_id(),
     'balance' => 1000.00,
     'generalInfo' => [
@@ -45,7 +46,7 @@ function insertAll(string $collection = '', array $documents = []): array
 **Example of use**:
 ```php
 // Добавление трёх документов с пользователями.
-$insertIdsList = $this->mongo_db->insert('users', [
+$insertIds = $this->mongo_db->insertAll('users', [
     [
         'firstName' => 'Alex',
         'yearsOld'  => 13
@@ -59,5 +60,5 @@ $insertIdsList = $this->mongo_db->insert('users', [
     ]
 ]);
 
-// Result example: $insertIdsList === [155, 156, 157]
+// For example, result: $insertIds === [155, 156, 157]
 ```
