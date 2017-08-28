@@ -55,7 +55,7 @@ $updateStatus = $this->mongo_db->updateAll('cars');
 
 ## Field operations:
 ### `inc(field[, number])`
-Увеличивает значение поля (параметр `field`) на указанное число (параметр `number`).
+Увеличивает значение поля на указанное число.
 
 **Syntax**:
 ```php
@@ -89,7 +89,7 @@ $updateStatus = $this->mongo_db->updateAll('cart');
 ```
 
 ### `mul(field[, number])`
-Умножает значение поля (параметр `field`) на указанное число (параметр `number`).
+Умножает значение поля на указанное число.
 
 **Syntax**:
 ```php
@@ -381,9 +381,22 @@ function addToSetAll($fields, array $data = []): self
 
 **Example of use**:
 ```php
-$this->mongo_db->addToSetAll('tags', ['iphone', 'samsung', 'nokia'])->updateAll('phones');
-
-$this->mongo_db->addToSetAll(['tags' => ['iphone', 'nokia'], 'authors' => ['Dima', 'Sasha']])->update('phones');
+// Добавляем новые метки к новостному материалу с ID = 8923.
+$updateStatus = $this->mongo_db
+    ->addToSetAll('tags', ['2017', 'Android One', 'Leaks'])
+    ->where('_id', 8923)
+    ->update('news');
+```
+```php
+// Добавляем список версий и авторов для проектов, 
+// у которых присутствует все заданные метки.
+$updateStatus = $this->mongo_db
+    ->addToSetAll([
+        'versions'     => ['1.0.0', '1.0.1', '1.0.2', '1.0.3'], 
+        'contributors' => ['Dmitriy', 'Alexander']
+    ])
+    ->where_all('tags', ['CodeIgniter', 'MongoDB', 'PHP'])
+    ->updateAll('projects');
 ```
 
 ### `addToSet(field[, data])`
@@ -402,9 +415,22 @@ function addToSet($fields, mixed $data = ''): self
 
 **Example of use**:
 ```php
-$this->mongo_db->addToSet('days', 'friday')->update('dates');
+// Добавляем в список дней пятницу для всех календарей.
+$updateStatus = $this->mongo_db->addToSet('days', 'friday')->updateAll('calendars');
+```
+```php
+// Добавляем в список дней пятницу, а в список месяцев декабрь и ноябрь.
+$this->mongo_db
+    ->addToSet([
+        'days'   => 'friday',
+        'months' => ['december', 'november']
+    ])
+    ->where_nin([
+        'days'   => ['friday'],
+        'months' => ['december', 'november']
+    ]);
 
-$this->mongo_db->addToSet(['days' => 'friday', 'months' => ['december', 'november']])->update('dates');
+$updateStatus = $this->mongo_db->updateAll('calendars');
 ```
 
 ### `pop(field)`
@@ -422,9 +448,12 @@ function pop($fields = ''): self
 
 **Example of use**:
 ```php
-$this->mongo_db->pop('tags')->update('news');
-
-$this->mongo_db->pop(['tags', 'comments'])->update('news');
+// Удаляем последнюю метку из всех новостей.
+$updateStatus = $this->mongo_db->pop('tags')->updateAll('news');
+```
+```php
+// Удаляем последнюю метку и комментарий из всех новостей.
+$updateStatus = $this->mongo_db->pop(['tags', 'comments'])->updateAll('news');
 ```
 
 ### `shift(field)`
@@ -442,9 +471,12 @@ function shift($fields = ''): self
 
 **Example of use**:
 ```php
-$this->mongo_db->shift('tags')->update('news');
-
-$this->mongo_db->shift(['tags', 'comments'])->updateAll('news');
+// Удаляем первую метку из всех новостей.
+$updateStatus = $this->mongo_db->shift('tags')->updateAll('news');
+```
+```php
+// Удаляем первую метку и комментарий из всех новостей.
+$updateStatus = $this->mongo_db->shift(['tags', 'comments'])->updateAll('news');
 ```
 
 ### `pullAll(field[, data])`
@@ -463,9 +495,25 @@ function pullAll($fields, array $data = []): self
 
 **Example of use**:
 ```php
-$this->mongo_db->pullAll('fact', ['Jack', 'Ma', 'likes', 'girls', ':)'])->update('facts');
+// Удаляем перечисленные факты о Джеке Ма.
+$updateStatus = $this->mongo_db
+    ->pullAll('facts', [
+        'Jack', 'Ma', 'loves', 'the', 'girls', ':)'
+    ])
+    ->where([
+        'firstName'  => 'Jack',
+        'secondName' => 'Ma'
+    ])
+    ->update('users');
+```
+```php
+// Удаляем перечисленные элементы из массивов у пользователя с ID = 1.
+$this->mongo_db->pullAll([
+    'facts' => ['I', 'love', 'my', 'mom'], 
+    'list' => ['One', 'Two', 3, 4, 'Five']
+])->where('_id', 1);
 
-$this->mongo_db->pullAll(['fact' => ['I', 'love', 'my', 'mom'], 'array' => ['one', two]])->update('facts');
+$updateStatus = $this->mongo_db->update('users');
 ```
 
 ### `pull(field[, value])`
@@ -484,9 +532,16 @@ function pull($fields, mixed $value = ''): self
 
 **Example of use**:
 ```php
-$this->mongo_db->pull('vegetables', 'carrots')->update('fruitsCollection');
-
-$this->mongo_db->pull(['fruits' => ['$in' => ['apples', 'oranges']], 'vegetables' => 'carrots'])->update('fruitsCollection');
+// Удаляем витамин C из списка витаминов у каждого фрукта.
+$updateStatus = $this->mongo_db->pull('vitamins', 'C')->updateAll('fruits');
+```
+```php
+// Удаляем все перечисленные витамины из списка витаминов у первого найденного фрукта.
+$updateStatus = $this->mongo_db
+    ->pull([
+        'vitamins' => $this->mongo_db->in(['C', 'D', 'B'])
+    ])
+    ->update('fruits');
 ```
 
 ### `pushAll(field, data[, options])`
