@@ -15,10 +15,11 @@ function delete(string $collection = '', array $options = []): bool
 **Example of use**:
 ```php
 // Удалить первую новость из коллекции.
-$deleteStatusA = $this->mongo_db->delete('news');
-
+$deleteStatus = $this->mongo_db->delete('news');
+```
+```php
 // Удалить новость с ID = 2953.
-$deleteStatusB = $this->mongo_db->where('_id', 2953)->delete('news');
+$deleteStatus = $this->mongo_db->where('_id', 2953)->delete('news');
 ```
 
 ### `deleteAll(collection[, options])`
@@ -38,8 +39,9 @@ function deleteAll(string $collection = '', array $options = []): bool
 **Example of use**:
 ```php
 // Удалить все новостные материалы.
-$deleteStatusA = $this->mongo_db->deleteAll('news');
-
+$deleteStatus = $this->mongo_db->deleteAll('news');
+```
+```php
 // Удалить все скрытые новостные материалы (status = 0).
-$deleteStatusB = $this->mongo_db->where('status', 0)->deleteAll('news');
+$deleteStatus = $this->mongo_db->where('status', 0)->deleteAll('news');
 ```
