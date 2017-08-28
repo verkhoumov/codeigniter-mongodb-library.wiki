@@ -36,7 +36,7 @@ function aggregate(string $collection = '', array $pipeline = [], array $options
 
 **Example of use**:
 ```php
-$this->mongo_db->aggregate(
+$result = $this->mongo_db->aggregate(
     'orders',
     [
         '$project' => [
