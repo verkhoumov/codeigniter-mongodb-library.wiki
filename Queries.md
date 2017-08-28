@@ -16,11 +16,11 @@ $result = $this->mongo_db->get('payments');
 
 Многие методы можно использовать как для одного, так и для нескольких однотипных условий:
 ```php
-// Once condition:
+// Once condition
 $this->mongo_db->where_gt('price', 100.00);
 ```
 ```php
-// Multiple condition:
+// Multiple condition
 $this->mongo_db->where_gt([
     'price' => 100.00,
     'year'  => 2015
@@ -29,14 +29,18 @@ $this->mongo_db->where_gt([
 
 ### Condition constructor
 Практически каждый where-метод использует метод-конструктор и Вы тоже можете их использовать. Это такие методы, которые формируют непосредственно само условие согласно орфографии MongoDB.
+
+**Example #1**: search one payment where price greater than 125.75.
 ```php
-// Example #1: search one payment where price greater than 125.75.
 $valueGreaterThan = $this->mongo_db->gt(125.75); // = ['$gt' => 125.75]
+
 $this->mongo_db->where('price', $valueGreaterThan);
+
 $result = $this->mongo_db->getOne('payments');
 ```
+
+**Example #2**: поиск всех платежей, выполненных перечисленными методами.
 ```php
-// Example #2: поиск всех платежей, выполненных перечисленными методами.
 $this->mongo_db->where([
     'payment.method' => $this->mongo_db->in(['PayPal', 'WebMoney', 'VISA'])
 ]);
@@ -45,7 +49,8 @@ $result = $this->mongo_db->get('payments');
 ```
 
 ### DB field names by dot notation
-Как Вы могли заметить из примеров выше, некоторые поля указаны с помощью dot notation. Эта возможность встроена непосредственно в MongoDB driver для PHP. Это работает точно так же, как и в MongoDB из коробки.
+Как Вы могли заметить из примеров выше, некоторые поля указаны с помощью dot notation. Это работает точно так же, как и в MongoDB из коробки.
+
 ```php
 // Будет получен список всех пользователей в возрасте 18 лет.
 $result = $this->mongo_db->getWhere('users', ['generalInfo.yearsOld' => 18]);
