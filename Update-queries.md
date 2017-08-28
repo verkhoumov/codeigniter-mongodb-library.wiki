@@ -1,6 +1,6 @@
 ## Basic methods
 ### `update(collection[, options])`
-Updates existing document.
+Обновить первый найденный документ.
 
 **Syntax**:
 ```php
@@ -15,11 +15,17 @@ function update(string $collection = '', array $options = []): bool
 
 **Example of use**:
 ```php
-$this->mongo_db->set('type', 'juice')->update('fruits', ['upsert' => TRUE]);
+// Меняем тип фрукта на "Яблоко".
+$this->mongo_db->set('type', 'apple');
+
+// Обновляем первый в списке фрукт. Если в базе нет ни одного фрукта, создаём новый.
+$updateStatus = $this->mongo_db->update('fruits', [
+    'upsert' => TRUE
+]);
 ```
 
 ### `updateAll(collection[, options])`
-Updates all found documents. Parameter 'multi' automatically applied for documents update.
+Updates all found documents. Для реализации метода в `options` автоматически подставляется параметр `multi` в значении `TRUE`.
 
 **Syntax**:
 ```php
@@ -34,7 +40,17 @@ function updateAll(string $collection = '', array $options = []): bool
 
 **Example of use**:
 ```php
-$this->mongo_db->set('type', 'juice')->updateAll('fruits');
+// Меняем цвет кузова и статус наличия.
+$this->mongo_db
+    ->set([
+        'colors.exterior' => 'Alpine White',
+        'status' => 0
+    ])
+    ->where('make', 'BMW')
+    ->where('model', 'M760');
+
+// Обновляем все автомобили марки BMW модели M760.
+$updateStatus = $this->mongo_db->updateAll('cars');
 ```
 
 ## Field operations:
