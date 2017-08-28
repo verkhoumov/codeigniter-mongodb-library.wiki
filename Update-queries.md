@@ -114,7 +114,7 @@ $this->mongo_db
         'balance'    => 0.95, 
         'dailyBonus' => 0.75
     ])
-    ->where_gte('dailyBonus', 400)
+    ->where_gte('dailyBonus', 400);
 
 // ... для всех пользователей с ежедневным бонусом >= 400 рублей.
 $updateStatus = $this->mongo_db->updateAll('users');
@@ -164,9 +164,43 @@ function setOnInsert($fields, mixed $value = ''): self
 
 **Example of use**:
 ```php
-$this->mongo_db->setOnInsert('status.variants', ['stable', 'relase', 'alpha'])->update('statuses');
+// Параметр `levels` будет установлен в значение `3` в любом случае.
+// Параметр `types` конструкции `setOnInsert()` будет установлен 
+// только в том случае, если не будет найдено ни одного документа 
+// с параметром `levels` = 2.
+$this->mongo_db
+    ->set('levels', 3)
+    ->setOnInsert('types', ['stable', 'relase', 'alpha'])
+    ->where('levels', 2);
 
-$this->mongo_db->setOnInsert(['status.code' => 'stable', 'status.priority' => 100])->update('statuses');
+$updateStatus = $this->mongo_db->update('versions');
+```
+```php
+// Устанавливаем текущую даты проверки платежа.
+$this->mongo_db->set('checked', $this->mongo_db->date());
+
+// Параметры, устанавливаемые при Insert.
+$this->mongo_db->setOnInsert([
+    'method.name' => 'G2A', 
+    'method.type' => 'VISA'
+]);
+
+// Обновляем документы с суммой платежа <= 1000 рублей.
+$this->mongo_db->where_lte('summary', 1000.00);
+
+$updateStatus = $this->mongo_db->updateAll('payments');
+
+// Если документов с суммой платежа <= 1000 рублей нету,
+// будет выполнена вставка следующего документа:
+// [
+//     'checked' => [
+//         'milliseconds': 1484852905000
+//     ],
+//     'method': [
+//         'name': 'G2A',
+//         'type': 'VISA'
+//     ]
+// ]
 ```
 
 ### `set(field[, value])`
