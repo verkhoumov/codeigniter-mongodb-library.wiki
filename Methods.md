@@ -21,7 +21,11 @@ Basic methods: `date`, `timestamp`.
 
 Example of use:
 ```php
-$updateStatus = $this->mongo_db->where('_id', 777)->set('date', $this->mongo_db->date())->update('news');
+$this->mongo_db
+    ->where('_id', 777)
+    ->set('date', $this->mongo_db->date());
+
+$updateStatus = $this->mongo_db->update('news');
 ```
 
 ### [Other](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Other-methods)
