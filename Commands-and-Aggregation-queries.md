@@ -37,13 +37,13 @@ function aggregate(string $collection = '', array $pipeline = [], array $options
 **Example of use**:
 ```php
 $result = $this->mongo_db->aggregate(
-    'orders',
+    'stocks',
     [
         '$project' => [
             'cusip' => 1, 
-            'date' => 1, 
+            'date'  => 1, 
             'price' => 1, 
-            '_id' => 0 
+            '_id'   => 0 
         ]
     ],
     [
