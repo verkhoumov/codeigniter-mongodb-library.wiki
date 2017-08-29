@@ -363,7 +363,7 @@ $updateStatus = $this->mongo_db->setCurrentDate([
 
 ## Array operations: 
 ### `$` 
-See [**set**](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#setfield-value) method.
+See [**set**](#setfield-value) method.
 
 ### `addToSetAll(field[, data])`
 Adds all elements of array `data` to the end of source array.
