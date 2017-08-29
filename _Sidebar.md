@@ -1,4 +1,4 @@
-* [Start](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki)
+* [Home](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki)
 * [Config](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Config)
 * [Queries](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Queries)
   * [Select](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries)
