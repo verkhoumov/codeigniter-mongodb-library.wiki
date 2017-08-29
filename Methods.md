@@ -1,7 +1,7 @@
 ## Methods groups
-### [Document](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Document-methods)
-* [Document type converter](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Document-methods#document-type-converter): `document_to_array`, `document_to_object`.
-* [Document ID](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Document-methods#document-id): `create_document_id`, `get_document_id`.
+### [Document](../wiki/Document-methods)
+* [Document type converter](../wiki/Document-methods#document-type-converter): `document_to_array`, `document_to_object`.
+* [Document ID](../wiki/Document-methods#document-id): `create_document_id`, `get_document_id`.
 
 Example of use:
 ```php
@@ -16,7 +16,7 @@ $insertId = $this->mongo_db->insert('news', [
 ```
 Now `$insertId` corresponds to `$documentId`, but only in different formats.
 
-### [Date](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Date-methods)
+### [Date](../wiki/Date-methods)
 Basic methods: `date`, `timestamp`.
 
 Example of use:
@@ -28,7 +28,7 @@ $this->mongo_db
 $updateStatus = $this->mongo_db->update('news');
 ```
 
-### [Other](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Other-methods)
+### [Other](../wiki/Other-methods)
 Basic methods: `switch_db`, `reset_query`, `row_array`.
 
 Example of use:
