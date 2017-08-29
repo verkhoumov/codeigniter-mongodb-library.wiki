@@ -1,4 +1,4 @@
-## Basic methods: 
+## Basic methods
 ### `select([includes][, excludes])`
 Creates list of fields during retrieving query result.
 
@@ -22,7 +22,7 @@ $this->mongo_db->select([], ['description'])->get('payment');
 $this->mongo_db->select(['_id', 'title', 'cost'], ['description'])->get('payment');
 ```
 
-## Where operators:
+## Where operators
 ### `where(field[, value])`
 Analogous of `$eq` in MongoDB. For construction of complex multidimensional queries use this method as a base in cooperation with other operators.
 
@@ -475,7 +475,7 @@ $this->mongo_db->where_nin('version', ['ios', 'android'])->get('phones');
 $this->mongo_db->where_nin(['version' => ['ios', 'android'], 'type' => ['touch']])->get('phones');
 ```
 
-## Logical operators:
+## Logical operators
 ### `or(conditions)`
 Returns construction based on usage MongoDB `$or` operators.
 
@@ -623,7 +623,7 @@ function nor_where(array $conditions): self
 $this->mongo_db->nor_where(['price' => 1.99, 'sale' => TRUE])->get('cart');
 ```
 
-## Element operators: 
+## Element operators
 ### `exists(isExists)`
 Returns construction based on usage MongoDB `$exists` operators.
 
@@ -702,7 +702,7 @@ $this->mongo_db->where_type('js_code', 'javascript')->get('collection');
 $this->mongo_db->where_type(['js_code' => 'javascript', 'create_at' => 'date'])->get('collection');
 ```
 
-## Evaluation operators:
+## Evaluation operators
 ### `mod(divisor, remainder)`
 Returns construction based on usage MongoDB `$mod` operators.
 
@@ -880,10 +880,10 @@ function where_js(string $js = ''): self
 $this->mongo_db->where_js('function() { return (this.credits == this.debits) }')->get('economics');
 ```
 
-## Geospatial operators:
+## Geospatial operators
 Not implemented. Sorry.
 
-## Array operators:
+## Array operators
 ### `all(list)`
 Returns construction based on usage of MongoDB `$all` operator.
 
@@ -1001,7 +1001,7 @@ $this->mongo_db->where_size('some.array', 5)->get('users');
 $this->mongo_db->where_size(['user.news' => 10, 'user.tags' => 8])->get('users');
 ```
 
-## Bitwise operators:
+## Bitwise operators
 ### `bitsAllSet(data)`
 Returns construction based on usage of MongoDB `$bitsAllSet` operator.
 
@@ -1166,7 +1166,7 @@ $this->mongo_db->where_bitsAnyClear('bit', 35)->get('collection');
 $this->mongo_db->where_bitsAnyClear('bit', [1, 5])->get('collection');
 ```
 
-## Projection operators: 
+## Projection operators
 ### `findOne(field)`
 Returns only first element of array satisfying given conditions.
 
@@ -1239,7 +1239,7 @@ $this->mongo_db->slice('comments', [20, 10])->get('news');
 $this->mongo_db->slice(['comments' => 3, likes => [-15, 10]])->get('news');
 ```
 
-## Sort: 
+## Sort
 ### `sort(field[, sort])`
 Sorts list of documents by field.
 
@@ -1263,7 +1263,7 @@ $this->mongo_db->sort('_id', 'desc')->get('users');
 $this->mongo_db->sort(['likes' => 'desc', '_id' => FALSE])->get('users');
 ```
 
-## Limit & Offset: 
+## Limit & Offset
 ### `limit(value)`
 Limits query results.
 
@@ -1300,7 +1300,7 @@ function offset(int $offset): self
 $this->mongo_db->offset(5)->get('collection');
 ```
 
-## Execute select queries: 
+## Execute select queries
 ### `get(collection[, options])`
 Initializes query to get one or more documents.
 
