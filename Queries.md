@@ -68,21 +68,21 @@ $result = $this->mongo_db->getWhere('users', ['generalInfo.yearsOld' => 18]);
 ```
 
 ## Query groups
-### [Select](../Select-queries)
+### [Select](../wiki/Select-queries)
 Basic method: `select`.
 
 Methods: 
-* [Where operators](../Select-queries#where-operators): `where`, `gt`, `where_gt`, `gte`, `where_gte`, etc.
-* [Logical operators](../Select-queries#logical-operators): `or`, `or_where`, `and`, `not`, etc.
-* [Element operators](../Select-queries#element-operators): `exists`, `where_exists`, `type`, `where_type`.
-* [Evaluation operators](../Select-queries#evaluation-operators): `mod`, `where_mod`, `regex`, etc.
-* [Geospatial operators](../Select-queries#geospatial-operators): _not implemented_.
-* [Array operators](../Select-queries#array-operators): `all`, `where_all`, `elemMatch`, etc.
-* [Bitwise operators](../Select-queries#bitwise-operators): `bitsAllSet`, `where_bitsAllSet`, `bitsAnySet`, etc.
-* [Projection operators](../Select-queries#projection-operators): `findOne`, `findOne_elemMatch`, `slice`.
-* [Sort](../Select-queries#sort): `sort`.
-* [Limit & Offset](../Select-queries#limit--offset): `limit`, `offset`.
-* [Execute select queries](../Select-queries#execute-select-queries): `get`, `getWhere`, `getOne`, etc.
+* [Where operators](../wiki/Select-queries#where-operators): `where`, `gt`, `where_gt`, `gte`, `where_gte`, etc.
+* [Logical operators](../wiki/Select-queries#logical-operators): `or`, `or_where`, `and`, `not`, etc.
+* [Element operators](../wiki/Select-queries#element-operators): `exists`, `where_exists`, `type`, `where_type`.
+* [Evaluation operators](../wiki/Select-queries#evaluation-operators): `mod`, `where_mod`, `regex`, etc.
+* [Geospatial operators](../wiki/Select-queries#geospatial-operators): _not implemented_.
+* [Array operators](../wiki/Select-queries#array-operators): `all`, `where_all`, `elemMatch`, etc.
+* [Bitwise operators](../wiki/Select-queries#bitwise-operators): `bitsAllSet`, `where_bitsAllSet`, `bitsAnySet`, etc.
+* [Projection operators](../wiki/Select-queries#projection-operators): `findOne`, `findOne_elemMatch`, `slice`.
+* [Sort](../wiki/Select-queries#sort): `sort`.
+* [Limit & Offset](../wiki/Select-queries#limit--offset): `limit`, `offset`.
+* [Execute select queries](../wiki/Select-queries#execute-select-queries): `get`, `getWhere`, `getOne`, etc.
 
 Example of use:
 ```php
@@ -104,7 +104,7 @@ $this->mongo_db
 $cars = $this->mongo_db->get('cars');
 ```
 
-### [Insert](../Insert-queries)
+### [Insert](../wiki/Insert-queries)
 Basic methods: `insert`, `insertAll`.
 
 Example of use:
@@ -124,14 +124,14 @@ $document = [
 $insertId = $this->mongo_db->insert('players', $document);
 ```
 
-### [Update](../Update-queries)
+### [Update](../wiki/Update-queries)
 Basic methods: `update`, `updateAll`.
 
 Methods:
-* [Field operations](../Update-queries#field-operations): `inc`, `mul`, `rename`, etc.
-* [Array operations](../Update-queries#array-operations): `pop`, `shift`, `pull`, etc.
-* [Bitwise operation](../Update-queries#bitwise-operation): `bit`.
-* [Isolation operation](../Update-queries#isolation-operation): `isolated`.
+* [Field operations](../wiki/Update-queries#field-operations): `inc`, `mul`, `rename`, etc.
+* [Array operations](../wiki/Update-queries#array-operations): `pop`, `shift`, `pull`, etc.
+* [Bitwise operation](../wiki/Update-queries#bitwise-operation): `bit`.
+* [Isolation operation](../wiki/Update-queries#isolation-operation): `isolated`.
 
 Example of use:
 ```php
@@ -143,7 +143,7 @@ $this->mongo_db
 $updateStatus = $this->mongo_db->updateAll('juices');
 ```
 
-### [Delete](../Delete-queries)
+### [Delete](../wiki/Delete-queries)
 Basic methods: `delete`, `deleteAll`.
 
 Example of use:
@@ -151,7 +151,7 @@ Example of use:
 $deleteStatus = $this->mongo_db->where('_id', 2953)->delete('news');
 ```
 
-### [Commands & Aggregation](../Commands-and-Aggregation-queries)
+### [Commands & Aggregation](../wiki/Commands-and-Aggregation-queries)
 Basic methods: `command`, `aggregate`.
 
 Example of use:
