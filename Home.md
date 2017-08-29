@@ -5,7 +5,7 @@
 * MongoDB 3.2+
 
 ## Install
-In order to install library download [latest release](https://github.com/verkhoumov/codeigniter-mongodb-library/releases/latest) and merge folder `application` with the same folder in your project. There is only 2 files:
+In order to install library download [latest release](../releases/latest) and merge folder `application` with the same folder in your project. There is only 2 files:
 ```
 application/
 ├── config/
@@ -47,4 +47,4 @@ If necessary, you can change the values of the following MongoDB manager driver 
 
 To change these parameters, change the value of the corresponding constants in the source code of the file `/application/libraries/Mongo_db.php`.
 
-Other driver parameters (`allow_invalid_hostname`, `ca_dir`, `ca_file`, etc.) can be set using the configuration file (see [driver settings in configuration file](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Config#driver)).
+Other driver parameters (`allow_invalid_hostname`, `ca_dir`, `ca_file`, etc.) can be set using the configuration file (see [driver settings in configuration file](../wiki/Config#driver)).
