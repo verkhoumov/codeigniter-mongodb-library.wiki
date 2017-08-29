@@ -557,7 +557,7 @@ function pushAll(string $field = '', array $data = [], array $options = []): sel
 * `data` — список элементов, которые следует добавить в указанный массив, **required**.
 * `options` — параметры добавления элементов в массив.
   * `slice` — limits array with given values, positive (from start), negative (from end).
-  * `sort` — sorts array by chosen field. Look [available values](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#sort) in `sort` method description.
+  * `sort` — sorts array by chosen field. Look [available values](../wiki/Select-queries#sort) in `sort` method description.
   * `position` — specifies place for data insertion in source array.
 
 **Return**: `self`.
@@ -627,16 +627,16 @@ $updateStatus = $this->mongo_db
 ```
 
 ### `$each`
-See [addToSetAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#addtosetallfield-data) and [pushAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#pushallfield-data-options) methods.
+See [addToSetAll](#addtosetallfield-data) and [pushAll](#pushallfield-data-options) methods.
 
 ### `$slice`
-See [pushAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#pushallfield-data-options) method.
+See [pushAll](#pushallfield-data-options) method.
 
 ### `$sort`
-See [pushAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#pushallfield-data-options) method.
+See [pushAll](#pushallfield-data-options) method.
 
 ### `$position`
-See [pushAll](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#pushallfield-data-options) method.
+See [pushAll](#pushallfield-data-options) method.
 
 ## Bitwise operation:
 ### `bit(field, type, number)`
