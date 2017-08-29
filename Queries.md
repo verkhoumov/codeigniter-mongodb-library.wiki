@@ -68,21 +68,21 @@ $result = $this->mongo_db->getWhere('users', ['generalInfo.yearsOld' => 18]);
 ```
 
 ## Query groups
-### [Select](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries)
+### [Select](../Select-queries)
 Basic method: `select`.
 
 Methods: 
-* [Where operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#where-operators): `where`, `gt`, `where_gt`, `gte`, `where_gte`, etc.
-* [Logical operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#logical-operators): `or`, `or_where`, `and`, `not`, etc.
-* [Element operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#element-operators): `exists`, `where_exists`, `type`, `where_type`.
-* [Evaluation operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#evaluation-operators): `mod`, `where_mod`, `regex`, etc.
-* [Geospatial operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#geospatial-operators): _not implemented_.
-* [Array operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#array-operators): `all`, `where_all`, `elemMatch`, etc.
-* [Bitwise operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#bitwise-operators): `bitsAllSet`, `where_bitsAllSet`, `bitsAnySet`, etc.
-* [Projection operators](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#projection-operators): `findOne`, `findOne_elemMatch`, `slice`.
-* [Sort](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#sort): `sort`.
-* [Limit & Offset](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#limit--offset): `limit`, `offset`.
-* [Execute select queries](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#execute-select-queries): `get`, `getWhere`, `getOne`, etc.
+* [Where operators](../Select-queries#where-operators): `where`, `gt`, `where_gt`, `gte`, `where_gte`, etc.
+* [Logical operators](../Select-queries#logical-operators): `or`, `or_where`, `and`, `not`, etc.
+* [Element operators](../Select-queries#element-operators): `exists`, `where_exists`, `type`, `where_type`.
+* [Evaluation operators](../Select-queries#evaluation-operators): `mod`, `where_mod`, `regex`, etc.
+* [Geospatial operators](../Select-queries#geospatial-operators): _not implemented_.
+* [Array operators](../Select-queries#array-operators): `all`, `where_all`, `elemMatch`, etc.
+* [Bitwise operators](../Select-queries#bitwise-operators): `bitsAllSet`, `where_bitsAllSet`, `bitsAnySet`, etc.
+* [Projection operators](../Select-queries#projection-operators): `findOne`, `findOne_elemMatch`, `slice`.
+* [Sort](../Select-queries#sort): `sort`.
+* [Limit & Offset](../Select-queries#limit--offset): `limit`, `offset`.
+* [Execute select queries](../Select-queries#execute-select-queries): `get`, `getWhere`, `getOne`, etc.
 
 Example of use:
 ```php
@@ -104,7 +104,7 @@ $this->mongo_db
 $cars = $this->mongo_db->get('cars');
 ```
 
-### [Insert](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Insert-queries)
+### [Insert](../Insert-queries)
 Basic methods: `insert`, `insertAll`.
 
 Example of use:
@@ -124,14 +124,14 @@ $document = [
 $insertId = $this->mongo_db->insert('players', $document);
 ```
 
-### [Update](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries)
+### [Update](../Update-queries)
 Basic methods: `update`, `updateAll`.
 
 Methods:
-* [Field operations](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#field-operations): `inc`, `mul`, `rename`, etc.
-* [Array operations](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#array-operations): `pop`, `shift`, `pull`, etc.
-* [Bitwise operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#bitwise-operation): `bit`.
-* [Isolation operation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Update-queries#isolation-operation): `isolated`.
+* [Field operations](../Update-queries#field-operations): `inc`, `mul`, `rename`, etc.
+* [Array operations](../Update-queries#array-operations): `pop`, `shift`, `pull`, etc.
+* [Bitwise operation](../Update-queries#bitwise-operation): `bit`.
+* [Isolation operation](../Update-queries#isolation-operation): `isolated`.
 
 Example of use:
 ```php
@@ -143,7 +143,7 @@ $this->mongo_db
 $updateStatus = $this->mongo_db->updateAll('juices');
 ```
 
-### [Delete](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Delete-queries)
+### [Delete](../Delete-queries)
 Basic methods: `delete`, `deleteAll`.
 
 Example of use:
@@ -151,7 +151,7 @@ Example of use:
 $deleteStatus = $this->mongo_db->where('_id', 2953)->delete('news');
 ```
 
-### [Commands & Aggregation](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Commands-and-Aggregation-queries)
+### [Commands & Aggregation](../Commands-and-Aggregation-queries)
 Basic methods: `command`, `aggregate`.
 
 Example of use:
