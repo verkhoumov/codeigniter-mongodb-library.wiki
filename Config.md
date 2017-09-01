@@ -1,10 +1,10 @@
 ## Priorities
-При инициализации библиотеки и создании нового подключения значения параметров, переданные разными способами, рекурсивно заменяются согласно предусмотренному приоритету.
+During initialisation of the library and establishing new connection, all parameters passed through different ways are recursively replaced according to known priorities.
 
-Приоритетность значений параметров:
-* **Low priority** — значения, установленные по-умолчанию непосредственно в классе.
-* **Middle priority** — значения из файла конфигурации `/application/config/mongo_db.php`.
-* **High priority** — значения, переданные при инициализации библиотеки и вызове методов `connect` и `reconnect`.
+Parameters priorities:
+* **Low priority** — values set by default in class.
+* **Middle priority** — values from configuration file `/application/config/mongo_db.php`.
+* **High priority** — values, passed during library initialisation and `connect` and `reconnect` calls.
 
 ### Low priority
 Список параметров, разрешённые типы данных, возможные значения и значения по-умолчанию указаны [ниже](#parameters).
