@@ -29,6 +29,7 @@ You can change this parameters inside the library itself
 
 ### High priority
 Данный уровень приоритета подразумевает установку самых актуальных значений параметров, передаваемых непосредственно в методы (`connect`, `reconnect`) и при инициализации библиотеки. При пересоздании соединения Вы можете изменить значения любых параметров.
+
 This priority level implies of the most relevant parameter values installation passed into methods (`connect`, `reconnect`) and during library initialization. When re-creating connection you can change any of this parameter values.
 
 Массив со значениями параметров должен соответствовать следующей структуре:
@@ -130,6 +131,7 @@ $this->mongo_db->reconnect([
 ### `connection_string`
 Информацию об использовании connection string Вы можете найти в [официальной документации]
 (https://docs.mongodb.com/manual/reference/connection-string/) MongoDB.
+
 Information about using connection string you can find in [official documentation]((https://docs.mongodb.com/manual/reference/connection-string/) of MongoDB.
 ```php
 'mongodb://db1.example.net,db2.example.net:2500/?replicaSet=test&connectTimeoutMS=300000'
