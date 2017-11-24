@@ -12,6 +12,7 @@ Parameters list, allowed data types, possible values and default values are list
 
 ### Middle priority
 Данный уровень приоритета подразумевает использование значений параметров из файла конфигурации. В файле конфигурации Вы можете создать несколько групп с разными значениями параметров под различные соединения, что позволяет сделать работу с базой данных более гибкой.
+
 This priority level implies the use of parameter values from the configuration file. Inside configuration file you can create several groups with different parameter values for different connections, which makes work with database more flexible.
 
 Если в Вашем проекте имя от файла конфигурации `mongo_db.php` уже занято, можно использовать любое другое. Это касается и имени элемента массива `$config['mongo_db']`. Для этого я предусмотрел следующие константы:
