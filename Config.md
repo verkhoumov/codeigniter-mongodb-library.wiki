@@ -24,6 +24,7 @@ If configuration filename in your project is `mongo_db.php` and already taken, y
 * `CONFIG_ARRAY_NAME` — array name in configuration file. `mongo_db` is default.
 
 Изменить эти параметры Вы можете непосредственно в самой библиотеке.
+
 You can change this parameters inside the library itself
 
 ### High priority
