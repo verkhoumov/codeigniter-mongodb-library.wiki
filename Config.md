@@ -77,7 +77,7 @@ $this->mongo_db->reconnect([
 ]);
 ```
 
-Example of changing connection settings when using `reconnect` methods:
+Example of changing connection settings when using `reconnect` method:
 ```php
 $this->mongo_db->reconnect([
     'config' => [
