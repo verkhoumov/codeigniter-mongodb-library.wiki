@@ -32,8 +32,8 @@ function where($fields, $value = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <value|condition>, <field2> => <value|condition>, ...]`, **required**.
-* `value` — значение искомого поля или условие, построенное с помощью таких методов как `gt`, `lt`, `beth_equal`, `in`, `and`, `or` etc. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <value|condition>, <field2> => <value|condition>, ...]`, **required**.
+* `value` — value of original field or condition created with such methods as `gt`, `lt`, `beth_equal`, `in`, `and`, `or` etc. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -55,7 +55,7 @@ function gt(float $number): array
 ```
 
 **Arguments**:
-* `number` — число для сравнения, **required**.
+* `number` — number for comparison, **required**.
 
 **Return**: `array`.
 
@@ -73,8 +73,8 @@ function where_gt($fields, float $number = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
-* `number` — число, с которым будет произведено сравнение значения поля. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
+* `number` — the number with which the field value will be compared. If `field`parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -94,7 +94,7 @@ function gte(float $number): array
 ```
 
 **Arguments**:
-* `number` — число для сравнения, **required**.
+* `number` — the number for comparison, **required**.
 
 **Return**: `array`.
 
@@ -112,8 +112,8 @@ function where_gte($fields, float $number = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
-* `number` — число, с которым будет произведено сравнение значения поля. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
+* `number` — the number with which the field value will be compared. If `field`parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -133,7 +133,7 @@ function lt(float $number): array
 ```
 
 **Arguments**:
-* `number` — число для сравнения, **required**.
+* `number` — the number for comparison, **required**.
 
 **Return**: `array`.
 
@@ -151,8 +151,8 @@ function where_lt($fields, float $number = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
-* `number` — число, с которым будет произведено сравнение значения поля. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
+* `number` — the number with which the field value will be compared. If `field`parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -172,7 +172,7 @@ function lte(float $number): array
 ```
 
 **Arguments**:
-* `number` — число для сравнения, **required**.
+* `number` — the number for comparison, **required**.
 
 **Return**: `array`.
 
@@ -190,8 +190,8 @@ function where_lte($fields, float $number = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
-* `number` — число, с которым будет произведено сравнение значения поля. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
+* `number` — the number with which the field value will be compared. If `field`parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -211,8 +211,8 @@ function beth(float $number_start, float $number_end): array
 ```
 
 **Arguments**:
-* `numberStart` — начальное число для сравнения, **required**.
-* `numberEnd` — конечное число для сравнения, **required**.
+* `numberStart` — first number for comparison, **required**.
+* `numberEnd` — last number for comparison, **required**.
 
 **Return**: `array`.
 
@@ -230,9 +230,9 @@ function where_beth(string $field = '', float $number_start, float $number_end):
 ```
 
 **Arguments**:
-* `field` — название поля, **required**.
-* `numberStart` — начальное число для сравнения, **required**.
-* `numberEnd` — конечное число для сравнения, **required**.
+* `field` — field name, **required**.
+* `numberStart` — first number for comparison, **required**.
+* `numberEnd` — last number for comparison, **required**.
 
 **Return**: `self`.
 
@@ -250,8 +250,8 @@ function beth_equal(float $number_start, float $number_end): array
 ```
 
 **Arguments**:
-* `numberStart` — начальное число для сравнения, **required**.
-* `numberEnd` — конечное число для сравнения, **required**.
+* `numberStart` — first number for comparison, **required**.
+* `numberEnd` — last number for comparison, **required**.
 
 **Return**: `array`.
 
@@ -269,9 +269,9 @@ function where_beth_equal(string $field = '', float $number_start, float $number
 ```
 
 **Arguments**:
-* `field` — название поля, **required**.
-* `numberStart` — начальное число для сравнения, **required**.
-* `numberEnd` — конечное число для сравнения, **required**.
+* `field` — field name, **required**.
+* `numberStart` — first number for comparison, **required**.
+* `numberEnd` — last number for comparison, **required**.
 
 **Return**: `self`.
 
@@ -289,8 +289,8 @@ function nbeth(float $number_start, float $number_end): array
 ```
 
 **Arguments**:
-* `numberStart` — начальное число для сравнения, **required**.
-* `numberEnd` — конечное число для сравнения, **required**.
+* `numberStart` — first number for comparison, **required**.
+* `numberEnd` — last number for comparison, **required**.
 
 **Return**: `array`.
 
@@ -308,9 +308,9 @@ function where_nbeth(string $field = '', float $number_start, float $number_end)
 ```
 
 **Arguments**:
-* `field` — название поля, **required**.
-* `numberStart` — начальное число для сравнения, **required**.
-* `numberEnd` — конечное число для сравнения, **required**.
+* `field` — field name, **required**.
+* `numberStart` — first number for comparison, **required**.
+* `numberEnd` — last number for comparison, **required**.
 
 **Return**: `self`.
 
@@ -328,8 +328,8 @@ function nbeth_equal(float $number_start, float $number_end): array
 ```
 
 **Arguments**:
-* `numberStart` — начальное число для сравнения, **required**.
-* `numberEnd` — конечное число для сравнения, **required**.
+* `numberStart` — first number for comparison, **required**.
+* `numberEnd` — last number for comparison, **required**.
 
 **Return**: `array`.
 
@@ -347,9 +347,9 @@ function where_nbeth_equal(string $field = '', float $number_start, float $numbe
 ```
 
 **Arguments**:
-* `field` — название поля, **required**.
-* `numberStart` — начальное число для сравнения, **required**.
-* `numberEnd` — конечное число для сравнения, **required**.
+* `field` — field name, **required**.
+* `numberStart` — first number for comparison, **required**.
+* `numberEnd` — last number for comparison, **required**.
 
 **Return**: `self`.
 
@@ -367,7 +367,7 @@ function ne($value): array
 ```
 
 **Arguments**:
-* `value` — значение для сравнения, **required**.
+* `value` — value for comparison, **required**.
 
 **Return**: `array`.
 
@@ -385,8 +385,8 @@ function where_ne($fields, mixed $value = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <value>, <field2> => <value>, ...]`, **required**.
-* `value` — значение, с которым будет произведено сравнение. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <value>, <field2> => <value>, ...]`, **required**.
+* `value` — the number with which the field value will be compared. If `field`parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -406,7 +406,7 @@ function in(array $list): array
 ```
 
 **Arguments**:
-* `list` — массив с возможными значениями поля, **required**.
+* `list` — array with possible field values, **required**.
 
 **Return**: `array`.
 
@@ -424,8 +424,8 @@ function where_in($fields, array $list = []): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => [<value1>, ..., <valueN>], <field2> => [<value1>, ..., <valueN>]]`, **required**.
-* `list` — список возможных значений заданного поля. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => [<value1>, ..., <valueN>], <field2> => [<value1>, ..., <valueN>]]`, **required**.
+* `list` — list of all possible values of specified field. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -445,7 +445,7 @@ function nin(array $list): array
 ```
 
 **Arguments**:
-* `list` — список значений, **required**.
+* `list` — list of values, **required**.
 
 **Return**: `array`.
 
@@ -463,8 +463,8 @@ function where_nin($fields, array $list = []): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => [<value1>, ..., <valueN>], <field2> => [<value1>, ..., <valueN>]]`, **required**.
-* `list` — список значений, ни одному из которых не должно соответствовать значение заданного поля. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => [<value1>, ..., <valueN>], <field2> => [<value1>, ..., <valueN>]]`, **required**.
+* `list` — list of values, none of which must match the value of the specified field. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -485,7 +485,7 @@ function or(array $conditions): array
 ```
 
 **Arguments**:
-* `conditions` — список условий, **required**.
+* `conditions` — list of conditions, **required**.
 
 **Return**: `array`.
 
@@ -503,7 +503,7 @@ function or_where(array $conditions): self
 ```
 
 **Arguments**:
-* `conditions` — список условий, **required**.
+* `conditions` — list of conditions, **required**.
 
 **Return**: `self`.
 
@@ -539,7 +539,7 @@ function and_where(array $conditions): self
 ```
 
 **Arguments**:
-* `conditions` — список условий, **required**.
+* `conditions` — list of conditions, **required**.
 
 **Return**: `self`.
 
@@ -557,7 +557,7 @@ function not($condition): array
 ```
 
 **Arguments**:
-* `condition` — условие, которому не должно соответствовать поле, **required**.
+* `condition` — condition that the field must not match, **required**.
 
 **Return**: `array`.
 
@@ -575,8 +575,8 @@ function not_where($fields, mixed $condition = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <condition>, <field2> => <condition>, ...]`, **required**.
-* `condition` — условие, которому не должно соответствовать поле. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <condition>, <field2> => <condition>, ...]`, **required**.
+* `condition` — condition that the field must not match. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -596,7 +596,7 @@ function nor(array $conditions): array
 ```
 
 **Arguments**:
-* `condition` — список условий, **required**.
+* `condition` — list of conditions, **required**.
 
 **Return**: `array`.
 
@@ -633,7 +633,7 @@ function exists(bool $exists): array
 ```
 
 **Arguments**:
-* `isExists` — необходимо ли присутствие параметра в структуре документа, **required**.
+* `isExists` — Is the presence of a parameter in the document structure necessary, **required**.
 
 **Return**: `array`.
 
@@ -651,8 +651,8 @@ function where_exists($fields, bool $exists = FALSE): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <boolean>, <field2> => <boolean>, ...]`, **required**.
-* `isExists` — необходимо ли присутствие параметра в структуре документа. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <boolean>, <field2> => <boolean>, ...]`, **required**.
+* `isExists` — Is the presence of a parameter in the document structure necessary. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -672,7 +672,8 @@ function type($type): array
 ```
 
 **Arguments**:
-* `type` — формат хранимых в поле данных, указанный в формате MongoDB `BSON type number` или `String alias`, **required**.
+* `type` — the format of the data stored in the data field specified in MongoDB format
+ `BSON type number` or`String alias`, **required**.
 
 **Return**: `array`.
 
@@ -690,8 +691,8 @@ function where_type($fields, $type = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <BSON type number|String alias>, <field2> => <BSON type number|String alias>, ...]`, **required**.
-* `type` — формат хранимых в поле данных, указанный в формате MongoDB `BSON type number` или `String alias`. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <BSON type number|String alias>, <field2> => <BSON type number|String alias>, ...]`, **required**.
+* `type` — the format of the data stored in the data field specified in MongoDB format `BSON type number` или `String alias`. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -731,7 +732,7 @@ function where_mod(string $field = '', float $divisor, float $remainder): self
 ```
 
 **Arguments**:
-* `field` — название поля, результат деления по модулю которого необходимо проверить, **required**.
+* `field` — field name, the modulo result of which should be checked, **required**.
 * `divisor` is **required**.
 * `remainder` is **required**.
 
@@ -751,10 +752,10 @@ function regex(string $regex = '', string $flags = 'i', bool $enable_start_wildc
 ```
 
 **Arguments**:
-* `regex` — регулярное выражение, которому должно соответствовать значение поля, **required**.
+* `regex` — A regular expression that must match the field value, **required**.
 * `flags` — regex flags (`i`, `U`, `g`, etc).
-* `enableStartWildcard` — надо ли использовать каретку начала строки.
-* `enableEndWildcard` — надо ли использовать каретку конца строки.
+* `enableStartWildcard` — should the carriage of the beginning of the line be used.
+* `enableEndWildcard` — should the carriage of the end of the line be used.
 
 **Return**: `Regex`.
 
@@ -772,11 +773,11 @@ function like(string $field = '', string $regex = '', string $flags = 'i', bool 
 ```
 
 **Arguments**:
-* `field` — название поля, значение которого будет проверено на соответствие регулярному выражению, **required**.
-* `regex` — регулярное выражение, которому должно соответствовать значение поля, **required**.
+* `field` — The name of the field whose value will be checked against the regular expression, **required**.
+* `regex` — A regular expression that must match the field value, **required**.
 * `flags` — regex flags (`i`, `U`, `g`, etc).
-* `enableStartWildcard` — надо ли использовать каретку начала строки.
-* `enableEndWildcard` — надо ли использовать каретку конца строки.
+* `enableStartWildcard` — should the carriage of the beginning of the line be used.
+* `enableEndWildcard` — should the carriage of the end of the line be used.
 
 **Return**: `self`.
 
@@ -794,8 +795,8 @@ function where_text(string $text, array $options = []): self
 ```
 
 **Arguments**:
-* `text` — поисковая строка, **required**.
-* `options` — опции полнотекстового поиска.
+* `text` — search term, **required**.
+* `options` — full text search options.
   * `language` (`$language`) — search language [MongoDB docs](https://docs.mongodb.com/manual/reference/text-search-languages/#text-search-languages).
   * `case` (`$caseSensitive`) — case sensitive, by default is `FALSE`.
   * `diacritic` (`$diacriticSensitive`) — diacritic symbols sensitive, by default is `FALSE`.
@@ -893,7 +894,7 @@ function all(array $list): array
 ```
 
 **Arguments**:
-* `list` — список элементов, которые должен содержать массив, **required**.
+* `list` — list of elements that should contain an array, **required**.
 
 **Return**: `array`.
 
@@ -911,8 +912,8 @@ function where_all($fields, array $list = []): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => [<value1>, ... , <valueN>], <field2> => [<value1>, ... , <valueN>], ...]`, **required**.
-* `list` — список элементов, которые должен содержать массив. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => [<value1>, ... , <valueN>], <field2> => [<value1>, ... , <valueN>], ...]`, **required**.
+* `list` — list of elements that should contain an array. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -932,7 +933,7 @@ function elemMatch(array $list): array
 ```
 
 **Arguments**:
-* `list` — список условий, которым должен соответствовать каждый элемент массива, **required**.
+* `list` — list of conditions that each element of the array must match, **required**.
 
 **Return**: `array`.
 
@@ -950,8 +951,8 @@ function where_elemMatch($fields, array $list = []): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => [<query1>, ... , <queryN>], <field2> => [<query1>, ... , <queryN>], ...]`, **required**.
-* `list` — список условий, которым должен соответствовать каждый элемент массива. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => [<query1>, ... , <queryN>], <field2> => [<query1>, ... , <queryN>], ...]`, **required**.
+* `list` — list of conditions that each element of the array must match. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -971,7 +972,7 @@ function size(int $size): array
 ```
 
 **Arguments**:
-* `size` — количество элементов, которому должен соответствовать массив, **required**.
+* `size` — the number of elements that the array must match, **required**.
 
 **Return**: `array`.
 
@@ -981,7 +982,7 @@ $this->mongo_db->where(['some.array' => $this->mongo_db->size(5)])->get('collect
 ```
 
 ### `where_size(field[, size])`
-Находит массивы заданного размера.
+Finds arrays with specified size.
 
 **Syntax**:
 ```php
@@ -989,8 +990,8 @@ function where_size($fields, int $size = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
-* `size` — количество элементов, которому должен соответствовать массив. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <number>, <field2> => <number>, ...]`, **required**.
+* `size` — the number of elements that the array must match. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -1011,7 +1012,7 @@ function bitsAllSet($data = ''): array
 ```
 
 **Arguments**:
-* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+* `data` — data in format `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
 
 **Return**: `array`.
 
@@ -1031,8 +1032,8 @@ function where_bitsAllSet(string $field = '', $data = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля, **required**.
-* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+* `field` — field name, **required**.
+* `data` — data in format `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
 
 **Return**: `self`.
 
@@ -1052,7 +1053,7 @@ function bitsAnySet($data = ''): array
 ```
 
 **Arguments**:
-* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+* `data` — data in format `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
 
 **Return**: `array`.
 
@@ -1072,8 +1073,8 @@ function where_bitsAnySet(string $field = '', $data = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля, **required**.
-* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+* `field` — field name, **required**.
+* `data` — data in format `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
 
 **Return**: `self`.
 
@@ -1093,7 +1094,7 @@ function bitsAllClear($data = ''): array
 ```
 
 **Arguments**:
-* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+* `data` — data in format `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
 
 **Return**: `array`.
 
@@ -1113,8 +1114,8 @@ function where_bitsAllClear(string $field = '', $data = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля, **required**.
-* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+* `field` — field name, **required**.
+* `data` — data in format `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
 
 **Return**: `self`.
 
@@ -1134,7 +1135,7 @@ function bitsAnyClear($data = ''): array
 ```
 
 **Arguments**:
-* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+* `data` — data in format `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
 
 **Return**: `array`.
 
@@ -1154,8 +1155,8 @@ function where_bitsAnyClear(string $field = '', $data = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля, **required**.
-* `data` — данные в формате `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
+* `field` — field name, **required**.
+* `data` — data in format `numeric bitmask`, `BinData bitmask` или `[<position1>, <position2>, ... ]`, **required**.
 
 **Return**: `self`.
 
@@ -1176,7 +1177,7 @@ function findOne($fields): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1>, <field2>, ..., <fieldN>]`, **required**.
+* `field` — field name or array in format `[<field1>, <field2>, ..., <fieldN>]`, **required**.
 
 **Return**: `self`.
 
@@ -1196,8 +1197,8 @@ function findOne_elemMatch($fields, array $conditions = []): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <conditions>, <field2> => <conditions>, ...]`, **required**.
-* `conditions` — условия, которым должны соответствовать элементы массива. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <conditions>, <field2> => <conditions>, ...]`, **required**.
+* `conditions` — the conditions that the elements of the array must match. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
@@ -1220,8 +1221,8 @@ function slice($fields, $slice = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <slice>, <field2> => <slice>, ...]`, **required**.
-* `slice` — параметры среза массива. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <slice>, <field2> => <slice>, ...]`, **required**.
+* `slice` — array slice parameters. If `field` parameter is not an array, then **required**.
   * `10` (positive number) — returns first 10 elements of array.
   * `-10` (negative number) — returns last 10 elements of array.
   * `[3, 10]` — skips first 3 elements and returns after next 10.
@@ -1249,8 +1250,8 @@ function sort($fields, mixed $sort = 1): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <sort>, <field2> => <sort>, ...]`, **required**.
-* `sort` — тип сортировки. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <sort>, <field2> => <sort>, ...]`, **required**.
+* `sort` — sorting type. If `field` parameter is not an array, then **required**.
   * `'DESC'`, `-1` or `FALSE` — for descending sorting.
   * `'ASC'`, `1` or `TRUE` — for ascending sort.
 
@@ -1273,7 +1274,7 @@ function limit(int $limit): self
 ```
 
 **Arguments**:
-* `value` — количество документов, которые надо оставить в результатах запроса, по-умолчанию `999999`, **required**.
+* `value` — the number of documents that must be left in the query results, by default `999999`, **required**.
 
 **Return**: `self`.
 
@@ -1291,7 +1292,7 @@ function offset(int $offset): self
 ```
 
 **Arguments**:
-* `value` — количество документов, которые надо пропустить в результатах запроса, не может быть меньше 0, **required**.
+* `value` — the number of documents to be skipped in the query results can not be less than 0, **required**.
 
 **Return**: `self`.
 
@@ -1310,8 +1311,8 @@ function get(string $collection = '', array $options = []): array
 ```
 
 **Arguments**:
-* `collection` — название коллекции, **required**.
-* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+* `collection` — collection name, **required**.
+* `options` — parameters of query execution. More detailed information on available parameters can be found in [official documentation](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) at **PHP.NET**.
 
 **Return**: `array`.
 
@@ -1333,9 +1334,9 @@ function getWhere(string $collection = '', array $where = [], array $options = [
 ```
 
 **Arguments**:
-* `collection` — название коллекции, **required**.
-* `where` — параметры поиска (метод **[where](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#wherefield-value)**), **required**.
-* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+* `collection` — collection name, **required**.
+* `where` — search options (method **[where](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#wherefield-value)**), **required**.
+* `options` — parameters of query execution. More detailed information on available parameters can be found in [official documentation](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) at **PHP.NET**.
 
 **Return**: `array`.
 
@@ -1353,8 +1354,8 @@ function getOne(string $collection = '', array $options = []): array
 ```
 
 **Arguments**:
-* `collection` — название коллекции, **required**.
-* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+* `collection` — collection name, **required**.
+* `options` — parameters of query execution. More detailed information on available parameters can be found in [official documentation](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) at **PHP.NET**.
 
 **Return**: `array`.
 
@@ -1372,9 +1373,9 @@ function getOneWhere(string $collection = '', array $where = [], array $options 
 ```
 
 **Arguments**:
-* `collection` — название коллекции, **required**.
-* `where` — параметры поиска (метод **[where](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#wherefield-value)**), **required**.
-* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+* `collection` — collection name, **required**.
+* `where` — search options (method **[where](https://github.com/verkhoumov/codeigniter-mongodb-library/wiki/Select-queries#wherefield-value)**), **required**.
+* `options` — parameters of query execution. More detailed information on available parameters can be found in [official documentation](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) at **PHP.NET**.
 
 **Return**: `array`.
 
@@ -1392,8 +1393,8 @@ function count(string $collection = '', array $options = []): int
 ```
 
 **Arguments**:
-* `collection` — название коллекции, **required**.
-* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
+* `collection` — collection name, **required**.
+* `options` — parameters of query execution. More detailed information on available parameters can be found in [official documentation](http://php.net/manual/ru/mongodb-driver-query.construct.php) (`queryOptions`) на **PHP.NET**.
 
 **Return**: `integer`.
 
