@@ -7,18 +7,18 @@ function insert(string $collection = '', array $document = []): string
 ```
 
 **Arguments**:
-* `collection` — название коллекции, в которую будет добавлен новый документ, **required**.
-* `document` — добавляемые данные.
+* `collection` — the name of the collection to which the new document will be added, **required**.
+* `document` — added data.
 
-**Return**: в качестве результата будет возвращён ID добавленного документа.
+**Return**: as the result, the ID of the added document will be returned.
 
 **Example of use**:
 ```php
-// Добавление пустого документа.
+// Adds empty document.
 $insertId = $this->mongo_db->insert('users');
 ```
 ```php
-// Добавление документа с информацией о пользователе.
+// Adds document with user information.
 $insertId = $this->mongo_db->insert('users', [
     '_id' => $this->mongo_db->create_document_id(),
     'balance' => 1000.00,
@@ -38,14 +38,14 @@ function insertAll(string $collection = '', array $documents = []): array
 ```
 
 **Arguments**:
-* `collection` — название коллекции, в которую будут добавлены новые документы, **required**.
-* `documents` — список документов в формате `[[Document1], [Document2], ..., [DocumentN]]`, **required**.
+* `collection` — the name of the collection to which new documents will be added, **required**.
+* `documents` — documents list in format `[[Document1], [Document2], ..., [DocumentN]]`, **required**.
 
-**Return**: в качестве результата будет возвращён массив с ID в том же порядке, в котором были добавлены документы.
+**Return**: array with an ID will be returned in the same order in which documents have been added.
 
 **Example of use**:
 ```php
-// Добавление трёх документов с пользователями.
+// Adds three documents with users.
 $insertIds = $this->mongo_db->insertAll('users', [
     [
         'firstName' => 'Alex',
