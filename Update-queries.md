@@ -1,6 +1,6 @@
 ## Basic methods
 ### `update(collection[, options])`
-Обновить первый найденный документ.
+Updates first found document.
 
 **Syntax**:
 ```php
@@ -8,24 +8,24 @@ function update(string $collection = '', array $options = []): bool
 ```
 
 **Arguments**:
-* `collection` — название коллекции, **required**.
-* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-bulkwrite.update.php) (`updateOptions`) на **PHP.NET**.
+* `collection` — collection name, **required**.
+* `options` — parameters of query execution. More detailed information on available parameters can be found in [official documentation](http://php.net/manual/ru/mongodb-driver-bulkwrite.update.php) (`updateOptions`) at **PHP.NET**.
 
 **Return**: status of operation, `TRUE` or `FALSE`.
 
 **Example of use**:
 ```php
-// Меняем тип фрукта на "Яблоко".
+// Changes fruit type to apple.
 $this->mongo_db->set('type', 'apple');
 
-// Обновляем первый в списке фрукт. Если в базе нет ни одного фрукта, создаём новый.
+// Updates first fruit in list. If there is no fruit create one.
 $updateStatus = $this->mongo_db->update('fruits', [
     'upsert' => TRUE
 ]);
 ```
 
 ### `updateAll(collection[, options])`
-Updates all found documents. Для реализации метода в `options` автоматически подставляется параметр `multi` в значении `TRUE`.
+Updates all found documents. To implement the method in `options`, the parameter` multi` is automatically substituted in the value `TRUE`.
 
 **Syntax**:
 ```php
@@ -33,14 +33,14 @@ function updateAll(string $collection = '', array $options = []): bool
 ```
 
 **Arguments**:
-* `collection` — название коллекции, **required**.
-* `options` — параметры выполнения запроса. Более подробную информацию по доступным параметрам можно найти в [официальной документации](http://php.net/manual/ru/mongodb-driver-bulkwrite.update.php) (`updateOptions`) на **PHP.NET**.
+* `collection` — collection name, **required**.
+* `options` — parameters of query execution. More detailed information on available parameters can be found in [official documentation](http://php.net/manual/ru/mongodb-driver-bulkwrite.update.php) (`updateOptions`) at **PHP.NET**.
 
 **Return**: status of operation, `TRUE` or `FALSE`.
 
 **Example of use**:
 ```php
-// Меняем цвет кузова и статус наличия.
+// Changes body color and availability status.
 $this->mongo_db
     ->set([
         'colors.exterior' => 'Alpine White',
@@ -49,13 +49,13 @@ $this->mongo_db
     ->where('make', 'BMW')
     ->where('model', 'M760');
 
-// Обновляем все автомобили марки BMW модели M760.
+// Updates all BMW cars with M760 model.
 $updateStatus = $this->mongo_db->updateAll('cars');
 ```
 
 ## Field operations:
 ### `inc(field[, number])`
-Увеличивает значение поля на указанное число.
+Increases field value by specified number.
 
 **Syntax**:
 ```php
@@ -63,23 +63,21 @@ function inc($fields, float $number = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <number1>, <field2> => <number2>, ...]`, **required**.
-* `number` — can be positive (for increment) or negative (for decrement). Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <number1>, <field2> => <number2>, ...]`, **required**.
+* `number` — can be positive (for increment) or negative (for decrement). If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Снизить стоимость первого найденного в корзине телефона 
-// на 75.50 рублей, если его стоимость равна 500 рублям.
+// Decreases cost of first found phone in cart by 75.50 if it's cost is equal to 500
 $updateStatus = $this->mongo_db
     ->inc('phone.cost', -75.50)
     ->where('phone.cost', 500)
     ->update('cart');
 ```
 ```php
-// Увеличить стоимость всех телефонов в корзине на 25 рублей 
-// и понизить приоритет на 1.
+// Increases cost of all phone in cart by 25 and decreases priority by 1.
 $this->mongo_db->inc([
     'phone.cost'     => 25,
     'phone.priority' => -1
@@ -89,7 +87,7 @@ $updateStatus = $this->mongo_db->updateAll('cart');
 ```
 
 ### `mul(field[, number])`
-Умножает значение поля на указанное число.
+Multiplies field value by specified number.
 
 **Syntax**:
 ```php
@@ -97,18 +95,18 @@ function mul($fields, float $number = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <number1>, <field2> => <number2>, ...]`, **required**.
-* `number` — число (положительное или отрицательное), на которое надо умножить значение поля. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <number1>, <field2> => <number2>, ...]`, **required**.
+* `number` — number (positive or negative), by which field value should be multiplied. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Увеличить баланс всех пользователей в 1.5 раза.
+// Increases balance of all users 1.5 times.
 $updateStatus = $this->mongo_db->mul('balance', 1.5)->updateAll('users');
 ```
 ```php
-// Уменьшить баланс на 5% и ежедневный бонус на 25% ...
+// Decreases balance by 5% and daily bonus by 25% ...
 $this->mongo_db
     ->mul([
         'balance'    => 0.95, 
@@ -116,7 +114,7 @@ $this->mongo_db
     ])
     ->where_gte('dailyBonus', 400);
 
-// ... для всех пользователей с ежедневным бонусом >= 400 рублей.
+// ... for all users with daily bonus >= 400.
 $updateStatus = $this->mongo_db->updateAll('users');
 ```
 
@@ -129,18 +127,18 @@ function rename($olds, string $new = ''): self
 ```
 
 **Arguments**:
-* `old` — название поля или массив в формате `[<field1> => <newName1>, <field2> => <newName2>, ...]`, **required**.
-* `new` — новое название заданного поля. Если параметр `old` не является массивом, то **required**.
+* `old` — field name or array in format `[<field1> => <newName1>, <field2> => <newName2>, ...]`, **required**.
+* `new` — new name of specified field. If `old` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Изменение название поля `tags` в `tagsList`.
+// Changes field name from `tags` to `tagsList`.
 $updateStatus = $this->mongo_db->rename('tags', 'tagsList')->updateAll('news');
 ```
 ```php
-// Изменение названия для нескольких полей.
+// Changes name for multiple fields.
 $updateStatus = $this->mongo_db->rename([
     'tagsList'   => 'tags',
     'pageTitle'  => 'header',
@@ -157,17 +155,16 @@ function setOnInsert($fields, mixed $value = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
-* `value` — значение поля. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
+* `value` — field value. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Параметр `levels` будет установлен в значение `3` в любом случае.
-// Параметр `types` конструкции `setOnInsert()` будет установлен 
-// только в том случае, если не будет найдено ни одного документа 
-// с параметром `levels` = 2.
+// Sets `levels` parameter to `3` in any case.
+// `types` parameter of `setOnInsert()` construction will be set only if no document would be found
+// with parameter `levels` = 2.
 $this->mongo_db
     ->set('levels', 3)
     ->setOnInsert('types', ['stable', 'relase', 'alpha'])
@@ -176,22 +173,21 @@ $this->mongo_db
 $updateStatus = $this->mongo_db->update('versions');
 ```
 ```php
-// Устанавливаем текущую даты проверки платежа.
+// Sets current payment date check.
 $this->mongo_db->set('checked', $this->mongo_db->date());
 
-// Параметры, устанавливаемые при Insert.
+// Parameters to be set on Insert.
 $this->mongo_db->setOnInsert([
     'method.name' => 'G2A', 
     'method.type' => 'VISA'
 ]);
 
-// Обновляем документы с суммой платежа <= 1000 рублей.
+// Updates documents with payment amount <= 1000.
 $this->mongo_db->where_lte('summary', 1000.00);
 
 $updateStatus = $this->mongo_db->updateAll('payments');
 
-// Если документов с суммой платежа <= 1000 рублей нету,
-// будет выполнена вставка следующего документа:
+// Inserts listed document if there are no documents with payment amount <= 1000:
 // [
 //     'checked' => [
 //         'milliseconds': 1484852905000
@@ -212,21 +208,21 @@ function set($fields, mixed $value = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
-* `value` — значение поля. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
+* `value` — fieldvalue. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Устанавливаем новый заголовок для новости.
+// Sets new title for news.
 $updateStatus = $this->mongo_db
     ->set('title', 'Best of the title in the world!')
     ->where('_id' => 17)
     ->update('news');
 ```
 ```php
-// Установка нескольких параметров для документов, найденных по регулярному выражению.
+// Sets multiple parameters for documents found with regular expression.
 $updateStatus = $this->mongo_db->set([
     'tags'  => ['CodeIgniter', 'PHP', 'MongoDB', '2017'],
     'title' => 'CodeIgniter MongoDB Library',
@@ -243,17 +239,17 @@ function unset($fields): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1>, <field2>, ..., <fieldN>]`, **required**.
+* `field` — field name or array in format `[<field1>, <field2>, ..., <fieldN>]`, **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Удаляем поле с информацией о версии операционной системы.
+// Deletes field with information about OS version.
 $updateStatus = $this->mongo_db->unset('sysinfo.OS.version')->updateAll('phones');
 ```
 ```php
-// Удаляем широту и долготу для всех городов.
+// Deletes longitude and latitude for all cities.
 $updateStatus = $this->mongo_db->unset([
     'longitude',
     'latitude'
@@ -269,22 +265,20 @@ function min($fields, float $number = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
-* `number` — новое значение поля, если оно меньше изначального. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
+* `number` — new field value if it's less then original. If `field` is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Уменьшаем цену до 450 рублей для всех услуг, стоимость которых <= 500 рублей.
+// Decreases cost for all services that are <= 500 to 450.
 $this->mongo_db->min('price', 450)->where_lte('price', 500);
 
 $updateStatus = $this->mongo_db->updateAll('services');
 ```
 ```php
-// Уменьшаем минимальную и максимальную стоимость услуги 
-// до 450 и 650 рублей, если их изначальные значения не 
-// превышают 500 и 700 рублей соответственно.
+// Decreases minimal and maximal cost of services to 450 and 650 respectively if their original values exceeds 500 and 700 respectively.
 $this->mongo_db
     ->min([
         'price.min' => 450,
@@ -307,22 +301,22 @@ function max($fields, float $number = 0): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
-* `number` — новое значение поля, если оно больше изначального. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
+* `number` — new field value if it's more then original. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Увеличиваем баланс пользователя с ID = 362 до 2000 рублей, если он меньше.
+// Increases balance of a user with  ID = 362 to 2000 if it's less then 2000.
 $updateStatus = $this->mongo_db
     ->max('balance', 2000)
     ->where('_id', 362)
     ->update('users');
 ```
 ```php
-// Уменьшаем скидку до 5% и увеличиваем общую стоимость товара 
-// до 975.25 рублей для корзины с ID = 932 и одним товаром для заказа.
+// Decreases discount to 5% and increases total cost of a product to 975.25 for cart with ID = 932 
+// and one product for order
 $updateStatus = $this->mongo_db
     ->min('discount', 0.05)
     ->max(['summary' => 975.25])
@@ -340,21 +334,21 @@ function setCurrentDate($fields, string $type = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <type1>, <field2> => <type2>, ...]`, **required**.
-* `type` — формат устанавливаемой даты (`timestamp` for _Timestamp(1410996356, 1)_, `date` for _ISODate('2013-10-02T01:11:18.965Z')_). Если параметр `field` не является массивом, то **required**.
+* `field` — field name or arry in format `[<field1> => <type1>, <field2> => <type2>, ...]`, **required**.
+* `type` — date format (`timestamp` for _Timestamp(1410996356, 1)_, `date` for _ISODate('2013-10-02T01:11:18.965Z')_). If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Обновляем дату изменения новостного материала с ID = 633.
+// Updates change date of news with ID = 633.
 $updateStatus = $this->mongo_db
     ->setCurrentDate('updated', 'date')
     ->where('_id', 633)
     ->update('news');
 ```
 ```php
-// Обновляем дату создания и время изменения всех новостных материалов.
+// Updates creation date and edit time of all news.
 $updateStatus = $this->mongo_db->setCurrentDate([
     'created' => 'date', 
     'changed' => 'timestamp'
@@ -374,22 +368,21 @@ function addToSetAll($fields, array $data = []): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => [<value1>, ... , <valueN>], <field2> => [<value1>, ... , <valueN>], ...]`, **required**.
-* `data` — список элементов в формате `[<value1>, <value2>, ... , <valueN>]`, добавляемых в конец указанного массива. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => [<value1>, ... , <valueN>], <field2> => [<value1>, ... , <valueN>], ...]`, **required**.
+* `data` — list of elements in format `[<value1>, <value2>, ... , <valueN>]`, added to the end of specified array. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Добавляем новые метки к новостному материалу с ID = 8923.
+// Adds new tags to news with ID = 8923.
 $updateStatus = $this->mongo_db
     ->addToSetAll('tags', ['2017', 'Android One', 'Leaks'])
     ->where('_id', 8923)
     ->update('news');
 ```
 ```php
-// Добавляем список версий и авторов для проектов, 
-// у которых присутствует все заданные метки.
+// Adds list of versions and authors for projects that have all specified tags.
 $updateStatus = $this->mongo_db
     ->addToSetAll([
         'versions'     => ['1.0.0', '1.0.1', '1.0.2', '1.0.3'], 
@@ -408,18 +401,18 @@ function addToSet($fields, mixed $data = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
-* `data` — элемент, который будет добавлен в конец указанного массив. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
+* `data` — elements that would be added to the end of specified arrat. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Добавляем в список дней пятницу для всех календарей.
+// Adds friday to days list for all calendars.
 $updateStatus = $this->mongo_db->addToSet('days', 'friday')->updateAll('calendars');
 ```
 ```php
-// Добавляем в список дней пятницу, а в список месяцев декабрь и ноябрь.
+// Adds friday to the days list, and december and november to the months list.
 $this->mongo_db
     ->addToSet([
         'days'   => 'friday',
@@ -442,17 +435,17 @@ function pop($fields = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или список полей в формате `[<field1>, <field2>, ...]`, **required**.
+* `field` — field name or array in format `[<field1>, <field2>, ...]`, **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Удаляем последнюю метку из всех новостей.
+// Delets last tag from all news.
 $updateStatus = $this->mongo_db->pop('tags')->updateAll('news');
 ```
 ```php
-// Удаляем последнюю метку и комментарий из всех новостей.
+// Deletes last tag and comment from all news.
 $updateStatus = $this->mongo_db->pop(['tags', 'comments'])->updateAll('news');
 ```
 
@@ -465,17 +458,17 @@ function shift($fields = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или список полей в формате `[<field1>, <field2>, ...]`, **required**.
+* `field` — field name or list of fields in format `[<field1>, <field2>, ...]`, **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Удаляем первую метку из всех новостей.
+// Deletes first tag from all news.
 $updateStatus = $this->mongo_db->shift('tags')->updateAll('news');
 ```
 ```php
-// Удаляем первую метку и комментарий из всех новостей.
+// Deletes first tag and comment from all news.
 $updateStatus = $this->mongo_db->shift(['tags', 'comments'])->updateAll('news');
 ```
 
@@ -488,14 +481,14 @@ function pullAll($fields, array $data = []): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => [<value1>, ... , <valueN>], <field2> => [<value1>, ... , <valueN>], ...]`, **required**.
-* `data` — список элементов в формате `[<value1>, <value2>, ... , <valueN>]`, которые надо удалить из указанного массива. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => [<value1>, ... , <valueN>], <field2> => [<value1>, ... , <valueN>], ...]`, **required**.
+* `data` — elements list in format `[<value1>, <value2>, ... , <valueN>]`, that should be deleted from specified array. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Удаляем перечисленные факты о Джеке Ма.
+// Deletes listed facts about Jack Ma.
 $updateStatus = $this->mongo_db
     ->pullAll('facts', [
         'Jack', 'Ma', 'loves', 'the', 'girls', ':)'
@@ -507,7 +500,7 @@ $updateStatus = $this->mongo_db
     ->update('users');
 ```
 ```php
-// Удаляем перечисленные элементы из массивов у пользователя с ID = 1.
+// delete the listed elements from arrays for the user with ID = 1.
 $this->mongo_db->pullAll([
     'facts' => ['I', 'love', 'my', 'mom'], 
     'list' => ['One', 'Two', 3, 4, 'Five']
@@ -525,18 +518,18 @@ function pull($fields, mixed $value = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <value1|condition1>, <field2> => <value2|condition2>, ...]`, **required**.
-* `value` — имя удаляемого элемента или условие (все удовлетворяющие условию элементы будут удалены). Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <value1|condition1>, <field2> => <value2|condition2>, ...]`, **required**.
+* `value` — the name of the element to be deleted, or the condition (all elements that satisfy the condition will be deleted). If the `field` parameter is not an array, then ** required **.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Удаляем витамин C из списка витаминов у каждого фрукта.
+// Deletes vitamin C from list of vitamins of all fruits.
 $updateStatus = $this->mongo_db->pull('vitamins', 'C')->updateAll('fruits');
 ```
 ```php
-// Удаляем все перечисленные витамины из списка витаминов у первого найденного фрукта.
+// Deletes all listed vitamins from list of vitamins of first found fruit.
 $updateStatus = $this->mongo_db
     ->pull([
         'vitamins' => $this->mongo_db->in(['C', 'D', 'B'])
@@ -553,9 +546,9 @@ function pushAll(string $field = '', array $data = [], array $options = []): sel
 ```
 
 **Arguments**:
-* `field` — название поля, в массив которого будут добавлены новые элементы, **required**.
-* `data` — список элементов, которые следует добавить в указанный массив, **required**.
-* `options` — параметры добавления элементов в массив.
+* `field` — the name of the field to which new elements will be added, **required**.
+* `data` — list of items to add to the specified array, **required**.
+* `options` — options for adding elements to array.
   * `slice` — limits array with given values, positive (from start), negative (from end).
   * `sort` — sorts array by chosen field. Look [available values](../wiki/Select-queries#sort) in `sort` method description.
   * `position` — specifies place for data insertion in source array.
@@ -564,7 +557,7 @@ function pushAll(string $field = '', array $data = [], array $options = []): sel
 
 **Example of use**:
 ```php
-// Добавить игроков в игру с ID = 100 и отсортировать их по убыванию.
+// Adds players to the game with ID = 100 and sort them by descending.
 $updateStatus = $this->mongo_db
     ->pushAll(
 	'players', 
@@ -574,8 +567,8 @@ $updateStatus = $this->mongo_db
     ->where('_id', 100)
     ->update('games');
 
-// То же самое, только список игроков имеет более сложную структуру.
-// Обратите внимание на то, как теперь организована сортировка.
+// Same as above but list of players has more complex structure.
+// Note how sorting organized now.
 $updateStatus = $this->mongo_db
     ->pushAll(
         'players', 
@@ -602,19 +595,19 @@ function push($fields, $value = ''): self
 ```
 
 **Arguments**:
-* `field` — название поля или массив в формате `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
-* `value` — добавляемое в массив значение. Если параметр `field` не является массивом, то **required**.
+* `field` — field name or array in format `[<field1> => <value1>, <field2> => <value2>, ...]`, **required**.
+* `value` — value added to the array. If `field` parameter is not an array, then **required**.
 
 **Return**: `self`.
 
 **Example of use**:
 ```php
-// Добавляем в первую найденную игру нового игрока.
+// Adds new player to first found game.
 $updateStatus = $this->mongo_db->push('players', 'Jack Ma')->update('games');
 ```
 ```php
-// Добавляем нового игрока и сводную информацию в статистику 
-// относительно текущей временной метки.
+
+Add a new player and aggregate information to the statistics relative to the current timestamp.
 $updateStatus = $this->mongo_db
     ->push([
         'players'       => 'Jack Ma',
@@ -648,9 +641,9 @@ function bit(string $field = '', string $type = '', int $number): self
 ```
 
 **Arguments**:
-* `field` — название поля, **required**.
-* `type` — тип операции (`and`, `or`, `xor`), **required**.
-* `number` — число для выполнения операции над исходным числом, **required**.
+* `field` — field name, **required**.
+* `type` — operation type (`and`, `or`, `xor`), **required**.
+* `number` — number to perform an operation on the original number, **required**.
 
 **Return**: `self`.
 
