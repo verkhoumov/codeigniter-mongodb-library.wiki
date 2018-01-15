@@ -11,10 +11,10 @@ function date(int $time = 0): UTCDatetime
 
 **Example of use**:
 ```php
-// Будет сформирована текущая дата.
+// Creates current date.
 $now = $this->mongo_db->date();
 
-// Будет сформирована дата согласно переданному значению.
+// Creates date according to specified value.
 $byDate = $this->mongo_db->date(strtotime('2017-08-21 18:40:21') * 1000);
 ```
 
@@ -32,12 +32,12 @@ function timestamp(int $time = 0, int $inc = 0): Timestamp
 
 **Example of use**:
 ```php
-// Текущая временная метка.
+// Current timestamp.
 $time = $this->mongo_db->timestamp();
 
-// Временная метка согласно переданной дате.
+// Timestamp according to provided date.
 $timeByDate = $this->mongo_db->timestamp(strtotime('2017-08-21 18:40:21'));
 
-// Временная метка согласно переданной дате с приращением ординала.
+// Timestamp according to provided date with ordinal incremeants.
 $timeByDateWithInc = $this->mongo_db->timestamp(time(), 500);
 ```
