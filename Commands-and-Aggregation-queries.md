@@ -1,5 +1,5 @@
 ### `command(command)`
-Execute command in MongoDB. Полный список команд можно найти в [официальной документации](https://docs.mongodb.com/manual/reference/command/) MongoDB.
+Execute command in MongoDB. A complete list of commands can be found in [official documentation](https://docs.mongodb.com/manual/reference/command/) MongoDB.
 
 **Syntax**:
 ```php
@@ -7,9 +7,9 @@ function command(array $command = []): array
 ```
 
 **Arguments**:
-* `command` — массив со списком команд, **required**.
+* `command` — array with a list of commands, **required**.
 
-**Return**: массив с результатами выполнения команды.
+**Return**: array with the results of the command execution.
 
 **Example of use**:
 ```php
@@ -20,7 +20,8 @@ $result = $this->mongo_db->command([
 ```
 
 ### `aggregate(collection, pipeline[, options])`
-Execute aggregation in MongoDB. Полный список операторов агрегации можно найти в [официальной документации](https://docs.mongodb.com/manual/reference/operator/aggregation/) MongoDB.
+Execute aggregation in MongoDB. A complete list of aggregation operators can be found in [official documentation]
+(https://docs.mongodb.com/manual/reference/operator/aggregation/) MongoDB.
 
 **Syntax**:
 ```php
@@ -28,11 +29,11 @@ function aggregate(string $collection = '', array $pipeline = [], array $options
 ```
 
 **Arguments**:
-* `collection` — название коллекции, **required**.
-* `pipeline` — запрос агрегации, **required**.
-* `options` — параметры агрегации. Полный список параметров можно найти в [официальной документации](https://docs.mongodb.com/manual/reference/method/db.collection.aggregate/#db.collection.aggregate) (`options`) MongoDB.
+* `collection` — collection name, **required**.
+* `pipeline` — aggregation request, **required**.
+* `options` — aggregation options. A complete list of aggregation operators can be found in [официальной документации](https://docs.mongodb.com/manual/reference/method/db.collection.aggregate/#db.collection.aggregate) (`options`) MongoDB.
 
-**Return**: массив с результатами выполнения агрегации.
+**Return**: array with aggregation results.
 
 **Example of use**:
 ```php
