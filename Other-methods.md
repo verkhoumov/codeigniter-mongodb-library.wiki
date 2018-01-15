@@ -11,12 +11,12 @@ function switch_db(string $database = ''): Manager
 
 **Example of use**:
 ```php
-// При смене базы данных будет создано новое соединение.
+// Creates new DB connection when DB is switched.
 $this->mongo_db->switch_db('anotherDataBase');
 ```
 
 ### `reset_query()`
-Resets last completed query. Данный метод выполняется автоматически после каждого запроса, если для параметра `auto_reset_query` указано значение `TRUE` в **файле конфигурации**. Отключите его, чтобы вручную регулировать очистку запросов.
+Resets last completed query. This method is executed automatically after each request, if `auto_reset_query` is set to` TRUE` in ** the configuration file **. Turn it off to manually adjust the cleaning of requests.
 
 **Syntax**:
 ```php
@@ -25,25 +25,24 @@ function reset_query(): self
 
 **Example of use**:
 ```php
-// Получаем список пользователей с заданными мужскими именами.
+// Gets list of users with specified names.
 $this->mongo_db
     ->select(['firstName', 'secondName', 'city'])
     ->where_in('firstName', ['Alex', 'Peter', 'Garry', 'John']);
 
 $manUsers = $this->mongo_db->get('users');
 
-// Изменяем предыдущий запрос: выполняем поиск по заданным женским 
-// именам, запрещаем добавлять город в результаты запроса.
+// Same as above but restrict addition of cities to the result
 $this->mongo_db
     ->select([], ['city'])
     ->where_in('firstName', ['Mary', 'Paris', 'Elena', 'Anna']);
 
 $womanUsers = $this->mongo_db->get('users');
 
-// Очищаем все условия запроса.
+// Clears query.
 $this->mongo_db->reset_query();
 
-// Формируем совершенно новый запрос на получение информации о моём автомобиле.
+// Creates new query for retrievinginfo about my car.
 $this->mongo_db->where([
     'owner.firstName'  => 'Dmitriy', 
     'owner.secondName' => 'Verkhoumov'
@@ -54,7 +53,7 @@ $myCar = $this->mongo_db->row_array($result);
 ```
 
 ### `row_array(array[, n])`
-By default it pull the first element of the array. Вы можете изменить номер выводимого документа с помощью параметра `n`. Если переданный массив пуст или в нём отсутствует указанный индекс, будет возвращён пустой массив.
+By default it pull the first element of the array. You can change the number of the output document using the `n` option. If the passed array is empty or there is no specified index in it, an empty array will be returned.
 
 **Syntax**:
 ```php
@@ -62,14 +61,14 @@ function row_array(array $array = [], integer $n = 0): array
 ```
 
 **Arguments**:
-* `array` — результат запроса к базе данных, **required**.
-* `n` — номер выводимого документа (начиная с 0). **Добавлен начиная с версии 1.0.3**.
+* `array` — result of DB query, **required**.
+* `n` — number of the output document (starts from 0). **added since 1.0.3**.
 
 **Return**: `document` array.
 
 **Example of use**:
 ```php
-// Запрос из предыдущего примера.
+// Query from previous example.
 $this->mongo_db->where([
     'owner.firstName'  => 'Dmitriy', 
     'owner.secondName' => 'Verkhoumov'
@@ -77,15 +76,14 @@ $this->mongo_db->where([
 
 $result = $this->mongo_db->get('cars');
 
-// Получаем информацию о первом автомобиле (index is 0).
+// Get info about first car (index is 0).
 $myCar = $this->mongo_db->row_array($result);
 
-// Информация о третьем автомобиле (index is 2).
+// Get info about third car (index is 2).
 $myThirdCar = $this->mongo_db->row_array($result, 2);
 
-// Можно обойтись без row_array()...
+// Usage without row_array()...
 $mySecondCar = $result[1];
 
-// ...но тогда необходимо самостоятельно делать проверки, 
-// выполняемые методом row_array().
+// ...but then you have to apply checks done by row_array() yourself.
 ```
