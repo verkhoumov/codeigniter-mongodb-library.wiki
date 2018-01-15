@@ -1,6 +1,6 @@
 ## Features
 ### Queries by several conditions
-При реализации запроса Вы можете использовать любое количество условий, в том числе дублируя методы.
+You can use any number of conditions including duplicating methods
 ```php
 $this->mongo_db
     ->where([
@@ -14,7 +14,8 @@ $this->mongo_db
 $result = $this->mongo_db->get('payments');
 ```
 
-Многие методы можно использовать как для одного, так и для нескольких однотипных условий:
+
+Many methods can be used for one, and for several similar conditions:
 ```php
 // Once condition
 $this->mongo_db->where_gt('price', 100.00);
@@ -28,7 +29,7 @@ $this->mongo_db->where_gt([
 ```
 
 ### Condition constructor
-Практически каждый where-метод использует метод-конструктор и Вы тоже можете их использовать. Это такие методы, которые формируют непосредственно само условие согласно орфографии MongoDB.
+Practically any where-method is using constructor method and you can use them too. This methods forms condition itself as of MongoDB syntax.
 
 **Example #1**: search one payment where price greater than 125.75.
 ```php
@@ -39,7 +40,7 @@ $this->mongo_db->where('price', $valueGreaterThan);
 $result = $this->mongo_db->getOne('payments');
 ```
 
-**Example #2**: поиск всех платежей, выполненных перечисленными методами.
+**Example #2**: Search for all payments done via listed methods
 ```php
 $this->mongo_db->where([
     'payment.method' => $this->mongo_db->in(['PayPal', 'WebMoney', 'VISA'])
@@ -49,15 +50,15 @@ $result = $this->mongo_db->get('payments');
 ```
 
 ### DB field names by dot notation
-Как Вы могли заметить из примеров выше, некоторые поля указаны с помощью dot notation. Это работает точно так же, как и в MongoDB из коробки.
+As you can see from above examples some fields are indicated using dot notation. It works just like in MongoDB out of the box.
 
 ```php
-// Будет получен список всех пользователей в возрасте 18 лет.
+// Get list of all users with age equals 18.
 $result = $this->mongo_db->getWhere('users', ['generalInfo.yearsOld' => 18]);
 ```
 
 ```js
-// Искомый документ должен иметь следующую структуру:
+// Original document should have the following structure:
 [
     generalInfo: {
         yearsOld: 18,
@@ -87,20 +88,20 @@ Methods:
 Example of use:
 ```php
 $this->mongo_db
-    // Список полей, которые мы хотим получить.
+    // List of fields that we want to get.
     ->select(['_id', 'name', 'price', 'model'])
-    // Автомобили старше 2011 года ...
+    // Cars older then 2011 ...
     ->where_gt('since', 2011)
-    // ... и младше 2014 года.
+    // ... and under 2014.
     ->where_lt('since', 2014);
 
 $this->mongo_db
-    // Ограничиваем результат 5 записями.
+    // Limit the result to 5 records.
     ->limit(5)
-    // Сортируем список автомобилей по убыванию даты выпуска.
+    // Sort the list of cars in descending order..
     ->sort('since', 'DESC');
 
-// Получаем итоговый список автомобилей.
+// Get final cars list.
 $cars = $this->mongo_db->get('cars');
 ```
 
@@ -135,7 +136,7 @@ Methods:
 
 Example of use:
 ```php
-// Увеличение рейтинга всех яблочных напитков до 9.42, если их рейтинг ниже.
+// Increase rating of all apple drinks to 9.42 if their rating is under 9.42.
 $this->mongo_db
     ->max('rating', 9.42)
     ->where('fruit', 'apple');
