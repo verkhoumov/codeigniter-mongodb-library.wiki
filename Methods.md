@@ -33,6 +33,6 @@ Basic methods: `switch_db`, `reset_query`, `row_array`.
 
 Example of use:
 ```php
-// При смене базы данных будет создано новое соединение.
+// Creates new DB connection when DB is switched.
 $this->mongo_db->switch_db('anotherDataBase');
 ```
