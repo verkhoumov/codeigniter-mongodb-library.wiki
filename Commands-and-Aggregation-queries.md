@@ -31,7 +31,7 @@ function aggregate(string $collection = '', array $pipeline = [], array $options
 **Arguments**:
 * `collection` — collection name, **required**.
 * `pipeline` — aggregation request, **required**.
-* `options` — aggregation options. A complete list of aggregation operators can be found in [официальной документации](https://docs.mongodb.com/manual/reference/method/db.collection.aggregate/#db.collection.aggregate) (`options`) MongoDB.
+* `options` — aggregation options. A complete list of aggregation operators can be found in [official documentation](https://docs.mongodb.com/manual/reference/method/db.collection.aggregate/#db.collection.aggregate) (`options`) MongoDB.
 
 **Return**: array with aggregation results.
 
