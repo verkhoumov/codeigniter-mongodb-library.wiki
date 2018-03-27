@@ -28,6 +28,8 @@ Execute aggregation in MongoDB. A complete list of aggregation operators can be 
 function aggregate(string $collection = '', array $pipeline = [], array $options = []): array
 ```
 
+**NOTE:** if you are using MongoDB version 3.6 or later, be sure to specify the `cursors` option in the `$options`.
+
 **Arguments**:
 * `collection` — collection name, **required**.
 * `pipeline` — aggregation request, **required**.
@@ -40,11 +42,13 @@ function aggregate(string $collection = '', array $pipeline = [], array $options
 $result = $this->mongo_db->aggregate(
     'stocks',
     [
-        '$project' => [
-            'cusip' => 1, 
-            'date'  => 1, 
-            'price' => 1, 
-            '_id'   => 0 
+        [
+            '$project' => [
+                'cusip' => 1, 
+                'date'  => 1, 
+                'price' => 1, 
+                '_id'   => 0 
+            ]
         ]
     ],
     [
